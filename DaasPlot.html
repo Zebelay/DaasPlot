@@ -52,8 +52,8 @@ nav .sub{margin-left:16px;font-size:12.5px}nav .sb{font-style:normal;color:var(-
 .gl{display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap}.gs{width:360px;max-width:100%;flex:none;display:flex;flex-direction:column;gap:8px}.gr{flex:1 1 380px;min-width:0}.gr>#paper{max-width:100%}
 .gtools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin-bottom:10px}.gtools .info{color:var(--dim);font-size:12.5px;flex:1 1 200px}.gtools button.pri{background:var(--acc);color:#fff;border-color:var(--acc)}.gtools button.pri:hover{filter:brightness(1.1);background:var(--acc)}.gbc{color:var(--dim);font-size:12.5px;margin:0 0 8px}.gbc b{color:var(--ink)}
 .gp{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:0 14px}.gp summary{cursor:pointer;padding:10px 0;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--dim)}.gp[open] summary{border-bottom:1px solid var(--line);margin-bottom:8px}.gp[open]{padding-bottom:10px}
-.gp .row{display:grid;grid-template-columns:104px minmax(0,1fr);gap:8px;align-items:center;margin:7px 0;color:var(--dim)}.gp .row.b3{grid-template-columns:104px auto minmax(0,1fr)}
-.gp .row select,.gp .row input:not([type=checkbox]),.gp .row button{width:100%;min-width:0;height:30px;padding:0 8px;box-sizing:border-box;color:var(--ink)}.gp .row.one{grid-template-columns:minmax(0,1fr)}.gp .row.two{grid-template-columns:1fr 1fr}.gp .row input[type=color]{padding:2px;cursor:pointer}
+.gp .row{display:grid;grid-template-columns:104px minmax(0,1fr);gap:8px;align-items:center;margin:7px 0;color:var(--dim)}.gp .row.b3{grid-template-columns:104px auto minmax(0,1fr)}.gp .row.rng{grid-template-columns:104px minmax(0,1fr) 68px}
+.gp .row select,.gp .row input:not([type=checkbox]),.gp .row button{width:100%;min-width:0;height:30px;padding:0 8px;box-sizing:border-box;color:var(--ink)}.gp .row.one{grid-template-columns:minmax(0,1fr)}.gp .row.two{grid-template-columns:1fr 1fr}.gp .row input[type=color]{padding:2px;cursor:pointer}.gp .row input[type=range]{padding:0;height:20px;border:0;background:transparent;accent-color:var(--acc)}
 .gp .row>input[type=checkbox]{justify-self:start;width:16px;height:16px;padding:0}.gp .row .auto{display:inline-flex;gap:5px;align-items:center;white-space:nowrap}.gp .row .auto input{width:16px;height:16px;padding:0}.gp input:disabled{opacity:.45}
 .gp .note{font-size:12px;color:var(--dim);margin:4px 0 2px}.gp .sg{display:flex;flex-direction:column;gap:4px;max-height:150px;overflow:auto;font-size:12px;color:var(--ink)}.sw{display:flex;gap:3px;margin:-2px 0 6px 112px}.sw i{flex:1;height:12px;border-radius:3px;border:1px solid #0002}.gp h5{margin:10px 0 2px;font-size:11px;color:var(--dim);text-transform:uppercase;letter-spacing:.05em}
 .help{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:0 16px;margin-bottom:12px}.help>summary{cursor:pointer;padding:10px 0;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--dim)}.help[open]>summary{border-bottom:1px solid var(--line)}
@@ -190,6 +190,7 @@ const hex6=c=>/^#[0-9a-f]{6}$/i.test(c)?c:'#'+c.slice(1).split('').map(x=>x+x).j
 const seriesColor=(g,i)=>{const j=g.idx?g.idx[i]:i,o=g.cc&&g.cc[j];if(o)return o;const p=PALS[g.pal]||PALS.color;return p[j%p.length]};
 const HMAPS={viridis:PALS.viridis,plasma:PALS.plasma,heat:['#fff5f0','#fcbba1','#fb6a4a','#cb181d','#67000d'],grey:['#ffffff','#bdbdbd','#636363','#000000']};
 const hmapColor=(k,u)=>{const st=HMAPS[k],x=Math.max(0,Math.min(1,u))*(st.length-1),i=Math.min(st.length-2,Math.floor(x)),f_=x-i,a=st[i],b=st[i+1],h=(c,j)=>parseInt(c.slice(1+j*2,3+j*2),16);return'rgb('+[0,1,2].map(j=>Math.round(h(a,j)+(h(b,j)-h(a,j))*f_)).join(',')+')'};
+const numG=(g,k,d)=>g[k]===undefined||g[k]===''||!isFinite(+g[k])?d:+g[k];
 const flag=(g,k,a)=>g[a]===false||(g[a]===undefined&&g[k]!==''&&g[k]!==undefined),manual=(g,k,a)=>flag(g,k,a)&&g[k]!==''&&g[k]!==undefined&&isFinite(+g[k]);
 function ticks(a,b){if(!(b>a))b=a+1;const raw=(b-a)/6,p=10**Math.floor(Math.log10(raw)),st=[1,2,2.5,5,10].find(m=>m*p>=raw)*p,lo=Math.floor(a/st)*st,hi=Math.ceil(b/st-1e-9)*st,v=[];for(let x=lo;x<=hi+st/2;x+=st)v.push(+x.toPrecision(12));return v}
 const errv=(a,k)=>a.length<2||k=='none'||k=='all'?0:k=='sd'?sd(a):sd(a)/Math.sqrt(a.length)*(k=='ci'?tcrit(a.length-1):1);
@@ -209,7 +210,7 @@ function graph(t){const g=t.g,xy=t.type=='xy',gr=t.type=='grouped',D=wide(t)?set
  const ln=(a,b,c,d,s='#000',w=1.6)=>`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="${s}" stroke-width="${w}"/>`,tx=(x,y,s,z=13,e='')=>`<text x="${x}" y="${y}" font-size="${z}" text-anchor="middle" ${e}>${esc(s)}</text>`;
  const z=+g.size||4.5,dot=(x,y,c,i=0)=>{const a=`fill="${c}" stroke="#000" stroke-width=".7"`,k=g.sym=='mix'?['circle','square','tri'][i%3]:g.sym||'circle';return k=='square'?`<rect x="${x-z}" y="${y-z}" width="${2*z}" height="${2*z}" ${a}/>`:k=='tri'?`<path d="M${x} ${y-z*1.3}l${z*1.2} ${z*2}h${-z*2.4}z" ${a}/>`:`<circle cx="${x}" cy="${y}" r="${z}" ${a}/>`};
  const eb=(x,m,e,w=7)=>e?ln(x,py(m-e),x,py(m+e))+ln(x-w,py(m+e),x+w,py(m+e))+ln(x-w,py(m-e),x+w,py(m-e)):'';
- const bar=(x,w,a,b,c)=>`<rect x="${x-w/2}" y="${Math.min(a,b)}" width="${w}" height="${Math.abs(a-b)}" fill="${c}" fill-opacity="${g.fillop||.7}" stroke="#000" stroke-width="1.4"/>`,line=(P,c)=>`<polyline fill="none" stroke="${c}" stroke-width="2" points="${P.join(' ')}"/>`;
+ const bar=(x,w,a,b,c)=>`<rect x="${x-w/2}" y="${Math.min(a,b)}" width="${w}" height="${Math.abs(a-b)}" fill="${c}" fill-opacity="${numG(g,'fillop',.7)}" stroke="#000" stroke-width="1.4"/>`,line=(P,c)=>`<polyline fill="none" stroke="${c}" stroke-width="2" points="${P.join(' ')}"/>`;
  let o=tx((L+R)/2,26,g.title,18,'font-weight="bold"')+tx(20,(top+B)/2,g.y,14,`font-weight="bold" transform="rotate(-90 20 ${(top+B)/2})"`)+tx((L+R)/2,H-20,g.x,14,'font-weight="bold"'),m_='';
  if(LOGY)for(let e=Math.floor(Math.log10(y0));e<Math.ceil(Math.log10(y1));e++)for(let k=2;k<10;k++){const v=k*10**e;if(v>y0&&v<y1)o+=ln(L-3,py(v),L,py(v),'#000',1)}
  Y.forEach(v=>o+=(g.grid?ln(L,py(v),R,py(v),'#ddd',1):'')+ln(L-6,py(v),L,py(v))+`<text x="${L-10}" y="${py(v)+4}" font-size="12" text-anchor="end">${f(v)}</text>`);
@@ -225,13 +226,13 @@ function graph(t){const g=t.g,xy=t.type=='xy',gr=t.type=='grouped',D=wide(t)?set
    if((g.kind=='line'||g.kind=='area')&&path.length>1)m_+=line(path,c);
    if(g.kind=='fit'||g.kind=='curve'){const P=pts(t,d),r=g.kind=='fit'?reg(P):fit(P,t.s.model||'ll4',t.s.weight),fn=r&&(g.kind=='fit'?v=>r.m*v+r.b:r.f);if(fn){const s=tr(M[0].x),e=tr(M.at(-1).x);{const runs=[];let cur=[];for(let k=0;k<=300;k++){const u=s+(e-s)*k/300,v=lg_?10**u:u,yv=fn(v);if(isFinite(yv)&&(!LOGY||yv>0))cur.push(px(v)+','+py(yv));else{if(cur.length>1)runs.push(cur);cur=[]}}if(cur.length>1)runs.push(cur);runs.forEach(P=>m_+=line(P,c))}}}
    M.forEach(q=>{if(g.err=='all')q.a.forEach(v=>m_+=dot(px(q.x),py(v),c,i));else{const v=mean(q.a);m_+=eb(px(q.x),v,errv(q.a,g.err))+dot(px(q.x),py(v),c,i)}})})}
- else if(gr){const step=(R-L)/rows.length,one=g.kind=='stack',w=step*.75/(one?1:D.length),paths=D.map(()=>[]);
-  rows.forEach((r,j)=>{const mid=L+step*(j+.5);o+=tx(mid,B+21,r[0]||'Row '+(j+1));let acc=0;D.forEach((d,i)=>{const a=vals(r,d.cols);if(!a.length)return;const v=mean(a),e=errv(a,g.err),c=color(i),x=one||g.kind=='gline'?mid:mid+(i-(D.length-1)/2)*w;
+ else if(gr){const step=(R-L)/rows.length,one=g.kind=='stack',GF=1-Math.min(95,Math.max(0,numG(g,'gap',25)))/100,ig=Math.min(100,Math.max(0,numG(g,'igap',0)))/100,nB=one?1:D.length,w=step*GF/(nB+(nB-1)*ig),pitch=w*(1+ig),paths=D.map(()=>[]);
+  rows.forEach((r,j)=>{const mid=L+step*(j+.5);o+=tx(mid,B+21,r[0]||'Row '+(j+1));let acc=0;D.forEach((d,i)=>{const a=vals(r,d.cols);if(!a.length)return;const v=mean(a),e=errv(a,g.err),c=color(i),x=one||g.kind=='gline'?mid:mid+(i-(D.length-1)/2)*pitch;
    if(one){m_+=bar(x,w,py(acc),py(acc+v),c)+eb(x,acc+v,e);acc+=v;return}
    if(g.kind=='gbar')m_+=bar(x,w,base,py(v),c);if(g.kind=='gpts')m_+=ln(x-w/3,py(v),x+w/3,py(v),'#000',2.5);if(g.kind=='gline'){paths[i].push(x+','+py(v));m_+=dot(x,py(v),c,i)}
    if(g.kind=='gpts'||g.err=='all')a.forEach((u,k)=>m_+=dot(x+((k%3)-1)*w/6,py(u),c,i));m_+=eb(x,v,e)})});
   if(g.kind=='gline')paths.forEach((P,i)=>m_+=line(P,color(i)))}
- else{const step=(R-L)/t.heads.length,px=i=>L+step*(i+.5),w=Math.min(70,step*.6);
+ else{const step=(R-L)/t.heads.length,px=i=>L+step*(i+.5),w=g.gap!==undefined&&g.gap!==''&&isFinite(+g.gap)?step*(1-Math.min(95,Math.max(0,+g.gap))/100):Math.min(70,step*.6);
   if(g.kind=='ba')t.rows.forEach(r=>{const P=r.map((v,i)=>isFinite(num(v))?px(i)+','+py(num(v)):null).filter(Boolean);m_+=line(P,'#888')});
   C.forEach((a,i)=>{const x=px(i),c=color(i);o+=tx(x,B+21,t.heads[i]);if(!a.length)return;const m=mean(a),q=p=>py(quant(a,p));
    if(g.kind=='box'){m_+=ln(x,q(0),x,q(1))+`<rect x="${x-w/2}" y="${q(.75)}" width="${w}" height="${q(.25)-q(.75)}" fill="${c}" stroke="#000" stroke-width="1.6"/>`+ln(x-w/2,q(.5),x+w/2,q(.5),'#000',2.5);return}
@@ -361,6 +362,8 @@ function newGV(t){const g=t.g,xy=t.type=='xy',colT=t.type=='column',k=g.kind,noa
  R=(l,h,c='')=>`<label class="row ${c}"><span>${l}</span>${h}</label>`,
  SEL=(key,l,list,o='g')=>R(l,`<select data-o="${o}" data-k="${key}">${opts(list,t[o][key])}</select>`),
  INP=(key,l,type='text',ph='')=>R(l,`<input type="${type}" ${type=='number'?'step="any" ':''}data-o="g" data-k="${key}" value="${esc(g[key]??'')}"${ph?` placeholder="${ph}"`:''}>`),
+ NUM=(key,l,min,max,step,ph)=>R(l,`<input type="number" min="${min}" max="${max}" step="${step}" data-o="g" data-k="${key}" value="${esc(g[key]??'')}" placeholder="${ph}">`),
+ COMBO=(key,l,min,max,step,def,ph)=>{const v=g[key],cur=(v===undefined||v===''||!isFinite(+v))?def:+v;return R(l,`<input type="range" min="${min}" max="${max}" step="${step}" value="${cur}" data-o="g" data-k="${key}" aria-label="${l}"><input type="number" min="${min}" max="${max}" step="${step}" value="${esc(v??'')}" placeholder="${ph??def}" data-o="g" data-k="${key}" aria-label="${l} value">`,'rng')},
  CHK=(key,l)=>R(l,`<input type="checkbox" data-o="g" data-k="${key}"${g[key]?' checked':''}>`),
  BOUND=(l,key,a)=>{const m=flag(g,key,a);return`<div class="row b3"><span>${l}</span><label class="auto"><input type="checkbox" data-o="g" data-k="${a}"${m?'':' checked'}> Auto</label><input type="number" step="any" data-o="g" data-k="${key}" value="${esc(g[key]??'')}"${m?'':' disabled'} placeholder="auto"></div>`},
  SCALE=[['linear','Linear'],['log','Log10']];
@@ -368,9 +371,10 @@ function newGV(t){const g=t.g,xy=t.type=='xy',colT=t.type=='column',k=g.kind,noa
  const names=seriesNames(t).slice(0,24),hide=g.hide||[],hasCC=g.cc&&Object.keys(g.cc).length,pal=PALS[g.pal]||PALS.color;
  if(t.type!='survival'&&names.length>1)h+=grp('show','Groups shown',names.map((n,i)=>R(esc(n||('Series '+(i+1))),`<input type="checkbox" data-hide="${i}"${hide.includes(i)?'':' checked'}>`)).join('')+`<div class="note">Hidden groups stay in the data table and in the statistics. Colors of the other groups do not change.</div>`+R('',`<button data-act="showall"${hide.length?'':' disabled'}>Show all groups</button>`,'one'));
  h+=grp('look','Appearance',SEL('pal','Palette',PALNAMES)+`<div class="sw">${pal.slice(0,8).map(c=>`<i style="background:${c}"></i>`).join('')}</div>`+(k=='heat'?SEL('hmap','Heat map colors',[['blue','Blue'],['viridis','Viridis'],['plasma','Plasma'],['heat','Reds'],['grey','Greyscale']]):'')+
-  SEL('sym','Symbol',[['circle','Circle'],['square','Square'],['tri','Triangle'],['mix','Vary by set']])+INP('size','Symbol size','number')+INP('fillop','Fill opacity (0-1)','number','0.7')+
+  SEL('sym','Symbol',[['circle','Circle'],['square','Square'],['tri','Triangle'],['mix','Vary by set']])+NUM('size','Symbol size',1,20,.5,'4.5')+COMBO('fillop','Fill opacity',0,1,.05,.7)+
   SEL('bg','Background',[['#ffffff','White'],['none','Transparent'],['#f2f2f2','Light grey'],['#fffdf5','Cream']])+CHK('grid','Gridlines')+
   `<h5>Custom colors${hasCC?'':' (optional)'}</h5>`+names.map((n,i)=>R(esc(n||('Series '+(i+1))),`<input type="color" data-cc="${i}" value="${hex6(seriesColor({...g,idx:null},i))}">`)).join('')+R('',`<button id="ccreset"${hasCC?'':' disabled'}>Reset to palette</button>`,'one'));
+ if(!noax&&(colT||(t.type=='grouped'&&k!='heat')))h+=grp('space','Spacing',COMBO('gap','Space between groups (%)',0,95,1,colT?40:25,colT?'auto':'25')+(t.type=='grouped'&&k!='stack'?COMBO('igap','Space between bars (%)',0,100,5,0,'0'):'')+`<div class="note">${colT?'Leave the box empty for the automatic bar width. ':''}A larger value moves the groups apart and makes the bars narrower. To make the whole graph wider, use Width in the Graph size card.</div>`+R('','<button data-act="resetspace">Reset spacing</button>','one'));
  h+=grp('titles','Titles and font',INP('title','Graph title')+INP('x','X axis title')+INP('y','Y axis title')+SEL('font','Font',[['Arial,sans-serif','Arial'],['Helvetica,Arial,sans-serif','Helvetica'],['Georgia,serif','Georgia'],['Times New Roman,serif','Times'],['Courier New,monospace','Courier']])+R('','<button id="tt" title="Copy the table name into the graph title">Use table name as title</button>','one'));
  if(!noax){h+=grp('yax','Y axis',R('Scale',`<select data-o="g" data-k="yscale">${opts(SCALE,g.yscale||'linear')}</select>`)+BOUND('Minimum','min','ymA')+BOUND('Maximum','max','ymxA'));
   if(xy)h+=grp('xax','X axis',R('Scale',`<select data-o="g" data-k="xscale">${opts(SCALE,g.xscale||(g.logx?'log':'linear'))}</select>`)+BOUND('Minimum','xmin','xmnA')+BOUND('Maximum','xmax','xmxA'))}
@@ -384,17 +388,16 @@ function newGV(t){const g=t.g,xy=t.type=='xy',colT=t.type=='column',k=g.kind,noa
  return`<div class="gl"><div class="gs">${h}</div><div class="gr">${crumb}${tools}<div id="paper">${graph(t)||'<p style="padding:20px">Enter data in the Data tab to draw a graph, or show at least one group.</p>'}</div></div></div>`}
 graphView=t=>t.type=='survival'?WRAP(t):t.type=='contingency'?asGrouped(t,newGV):newGV(t);
 $('view').addEventListener('toggle',e=>{const id=e.target.dataset&&e.target.dataset.gp;if(id){S.gopen=S.gopen||{};S.gopen[id]=e.target.open}},true);
+$('view').addEventListener('input',e=>{const el=e.target;if(el.type=='range'&&el.dataset&&el.dataset.o=='g'){const t=T();t.g[el.dataset.k]=el.value;const p=$('paper');if(p)p.innerHTML=graph(t)||'';const n=el.parentNode&&el.parentNode.querySelector&&el.parentNode.querySelector('input[type=number]');if(n)n.value=el.value}});
 $('view').addEventListener('change',e=>{const d=e.target.dataset||{};if(d.cc!=null){const g=T().g;g.cc=g.cc||{};g.cc[d.cc]=e.target.value;render()}
  else if(d.hide!=null){const g=T().g,i=+d.hide;g.hide=(g.hide||[]).filter(x=>x!=i);if(!e.target.checked)g.hide.push(i);render()}});
-// sub-graphs
 function dupGraph(){const t=S.tables[S.cur],src=T().g;t.subs=t.subs||[];const g=JSON.parse(JSON.stringify(src)),n=t.subs.length+2;g.title=(src.title||t.name)+' ('+n+')';t.subs.push({name:'Graph '+n,g});t.gi=t.subs.length-1;S.view='graph';render();flash('Created sub-graph “Graph '+n+'”. Double-click it in the sidebar to rename.')}
 function delSub(){const t=S.tables[S.cur];if(!(t.gi>=0)||!t.subs[t.gi])return;if(!confirm('Delete sub-graph “'+t.subs[t.gi].name+'”? The data table and main graph are not affected.'))return;t.subs.splice(t.gi,1);t.gi=t.subs.length?Math.min(t.gi,t.subs.length-1):-1;render()}
 $('view').addEventListener('click',e=>{const a=e.target.dataset&&e.target.dataset.act;if(e.target.id=='ccreset'){T().g.cc={};render()}
- else if(a=='showall'){T().g.hide=[];render()}else if(a=='dup')dupGraph();else if(a=='delsub')delSub();
+ else if(a=='showall'){T().g.hide=[];render()}else if(a=='resetspace'){const g=T().g;delete g.gap;delete g.igap;render()}else if(a=='dup')dupGraph();else if(a=='delsub')delSub();
  else if(a=='copy')copyGraph();else if(a=='export')exportGraph()});
 $('lay').onclick=()=>{const items=[];S.tables.forEach(t=>{items.push(t);(t.subs||[]).forEach(sg=>items.push(new Proxy(t,{get:(o,k)=>k=='g'?sg.g:o[k]})))});
  $('view').innerHTML='<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:8px">'+items.map((t,i)=>(graph(t)||'').replace('id="cp"',`id="cp${i}"`).replace('#cp)',`#cp${i})`).replace('<svg ','<svg style="width:100%;height:auto" ')).join('')+'</div>'};
-// rename by double-click
 function renameItem(i,gi,val){const t=S.tables[i];val=String(val).trim();if(!t||!val)return false;if(gi>=0&&t.subs&&t.subs[gi]){const sg=t.subs[gi];if(sg.g.title===sg.name)sg.g.title=val;sg.name=val}else{if(t.g.title===t.name)t.g.title=val;t.name=val}return true}
 $('nav').addEventListener('dblclick',e=>{const el=e.target.closest&&e.target.closest('[data-i]');if(!el)return;const d=el.dataset,i=+d.i,gi=d.gi!=null?+d.gi:-1;
  const live=document.querySelector('#nav [data-i="'+i+'"][data-v="'+d.v+'"]'+(gi>=0?'[data-gi="'+gi+'"]':':not([data-gi])'))||el,t=S.tables[i],old=gi>=0?t.subs[gi].name:t.name;
