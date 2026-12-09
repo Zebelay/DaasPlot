@@ -48,10 +48,11 @@ nav div{display:flex;align-items:center;padding:6px 8px;border-radius:7px;margin
 .res{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;max-width:100%}.res h3{font-size:14px;font-weight:600}.res table{box-shadow:0 0 0 1px var(--line);border-radius:6px;border-collapse:collapse}.res td,.res th{border:0;border-bottom:1px solid var(--line);padding:6px 14px}.res tr:nth-child(even) td{background:var(--bg)}
 #paper{border:0;border-radius:10px;box-shadow:0 6px 24px #0000001f}
 .credit{font-size:12px;font-style:italic;color:var(--dim);white-space:nowrap;padding-left:12px}
-.gl{display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap}.gs{width:360px;max-width:100%;flex:none;display:flex;flex-direction:column;gap:8px}.gl>#paper{flex:1 1 380px;min-width:0}
+.gl{display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap}.gs{width:360px;max-width:100%;flex:none;display:flex;flex-direction:column;gap:8px}.gr{flex:1 1 380px;min-width:0}.gr>#paper{max-width:100%}
+.gtools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin-bottom:10px}.gtools .info{color:var(--dim);font-size:12.5px;flex:1 1 200px}.gtools button.pri{background:var(--acc);color:#fff;border-color:var(--acc)}.gtools button.pri:hover{filter:brightness(1.1);background:var(--acc)}
 .gp{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:0 14px}.gp summary{cursor:pointer;padding:10px 0;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--dim)}.gp[open] summary{border-bottom:1px solid var(--line);margin-bottom:8px}.gp[open]{padding-bottom:10px}
 .gp .row{display:grid;grid-template-columns:104px minmax(0,1fr);gap:8px;align-items:center;margin:7px 0;color:var(--dim)}.gp .row.b3{grid-template-columns:104px auto minmax(0,1fr)}
-.gp .row select,.gp .row input:not([type=checkbox]),.gp .row button{width:100%;min-width:0;height:30px;padding:0 8px;box-sizing:border-box;color:var(--ink)}.gp .row.one{grid-template-columns:minmax(0,1fr)}.gp .row input[type=color]{padding:2px;cursor:pointer}
+.gp .row select,.gp .row input:not([type=checkbox]),.gp .row button{width:100%;min-width:0;height:30px;padding:0 8px;box-sizing:border-box;color:var(--ink)}.gp .row.one{grid-template-columns:minmax(0,1fr)}.gp .row.two{grid-template-columns:1fr 1fr}.gp .row input[type=color]{padding:2px;cursor:pointer}
 .gp .row>input[type=checkbox]{justify-self:start;width:16px;height:16px;padding:0}.gp .row .auto{display:inline-flex;gap:5px;align-items:center;white-space:nowrap}.gp .row .auto input{width:16px;height:16px;padding:0}.gp input:disabled{opacity:.45}
 .gp .note{font-size:12px;color:var(--dim);margin:4px 0 2px}.gp .sg{display:flex;flex-direction:column;gap:4px;max-height:150px;overflow:auto;font-size:12px;color:var(--ink)}.sw{display:flex;gap:3px;margin:-2px 0 6px 112px}.sw i{flex:1;height:12px;border-radius:3px;border:1px solid #0002}.gp h5{margin:10px 0 2px;font-size:11px;color:var(--dim);text-transform:uppercase;letter-spacing:.05em}
 .help{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:0 16px;margin-bottom:12px}.help>summary{cursor:pointer;padding:10px 0;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--dim)}.help[open]>summary{border-bottom:1px solid var(--line)}
@@ -334,6 +335,12 @@ const dims=t=>{const m=/<svg[^>]*?width="([\d.]+)" height="([\d.]+)"/.exec(graph
 const dpiOf=g=>g.dpi=='custom'?Math.max(10,Math.min(2400,+g.dpiC||300)):(+g.dpi||300);
 const _gb=graph;graph=t=>{const s=_gb(t),bg=t.g.bg;if(!s||!bg||bg=='#ffffff')return s;return s.replace(/(<rect width="\d+" height="\d+" fill=")#fff/,'$1'+(bg=='none'?'none':bg))};
 const seriesNames=t=>t.type=='column'?t.heads:wide(t)?sets(t).map(d=>d.name):t.heads;
+const BGN={'#ffffff':'white background','none':'transparent background','#f2f2f2':'light grey background','#fffdf5':'cream background'};
+function outDesc(t,clip){const g=t.g,fm=g.fmt||'png',d=dims(t),dp=dpiOf(g),bg=BGN[g.bg||'#ffffff']||'custom background';
+ if(fm=='svg')return'SVG (vector), '+bg+(clip?'. Pasted as text/SVG markup in apps that accept it.':'');
+ const px=d?Math.round(d[0]*dp/96)+' × '+Math.round(d[1]*dp/96)+' px, ':'';
+ if(fm=='jpeg'&&clip)return'PNG (the clipboard cannot hold JPEG), '+px+dp+' DPI, white background';
+ return fm.toUpperCase()+', '+px+dp+' DPI, '+(fm=='jpeg'?'white background':bg)}
 function newGV(t){const g=t.g,xy=t.type=='xy',colT=t.type=='column',k=g.kind,noax=['pie','donut','hist'].includes(k),open=id=>S.gopen&&S.gopen[id]===false?'':' open';
  const kinds={xy:[['pts','Points only'],['line','Points and line'],['area','Area'],['fit','Linear fit'],['curve','Nonlinear fit']],grouped:[['gbar','Interleaved bars'],['stack','Stacked bars'],['gpts','Interleaved scatter'],['gline','Lines of means'],['heat','Heat map']],column:[['barpts','Bar with points'],['bar','Bar'],['pts','Scatter with mean'],['box','Box and whiskers'],['violin','Violin'],['ba','Before-after'],['pie','Pie chart'],['donut','Donut chart'],['hist','Histogram']]}[t.type];
  const grp=(id,title,body)=>`<details class="gp" data-gp="${id}"${open(id)}><summary>${title}</summary>${body}</details>`,
@@ -353,11 +360,12 @@ function newGV(t){const g=t.g,xy=t.type=='xy',colT=t.type=='column',k=g.kind,noa
  if(!noax){h+=grp('yax','Y axis',R('Scale',`<select data-o="g" data-k="yscale">${opts(SCALE,g.yscale||'linear')}</select>`)+BOUND('Minimum','min','ymA')+BOUND('Maximum','max','ymxA'));
   if(xy)h+=grp('xax','X axis',R('Scale',`<select data-o="g" data-k="xscale">${opts(SCALE,g.xscale||(g.logx?'log':'linear'))}</select>`)+BOUND('Minimum','xmin','xmnA')+BOUND('Maximum','xmax','xmxA'))}
  h+=grp('size','Graph size',(t.type=='survival'?'':INP('w','Width (px)','number','auto')+INP('h','Height (px)','number','auto'))+(k=='hist'?INP('bin','Bin width','number','auto'):''));
- const d=dims(t),dp=dpiOf(g),fm=g.fmt||'png';
- h+=grp('exp','Export',SEL('fmt','Format',[['png','PNG'],['jpeg','JPEG'],['svg','SVG (vector)']])+(fm=='svg'?'<div class="note">SVG is vector, so DPI does not apply.</div>':R('Resolution',`<select data-o="g" data-k="dpi">${opts(DPIS,g.dpi||300)}</select>`)+(g.dpi=='custom'?INP('dpiC','Custom DPI','number','10 - 2400'):'')+(d?`<div class="note">Output: ${Math.round(d[0]*dp/96)} × ${Math.round(d[1]*dp/96)} px (${(d[0]/96).toFixed(2)} × ${(d[1]/96).toFixed(2)} in at ${dp} DPI)</div>`:''))+R('','<button id="expnow">Export graph</button>','one'));
+ const fm=g.fmt||'png';
+ h+=grp('exp','Copy and export',SEL('fmt','Format',[['png','PNG'],['jpeg','JPEG'],['svg','SVG (vector)']])+(fm=='svg'?'':R('Resolution',`<select data-o="g" data-k="dpi">${opts(DPIS,g.dpi||300)}</select>`)+(g.dpi=='custom'?INP('dpiC','Custom DPI','number','10 - 2400'):''))+`<div class="note">Copy and export both use these settings and the Background in Appearance.</div><div class="row two"><button data-act="copy">Copy graph</button><button data-act="export">Export file</button></div>`);
  if(colT&&!noax){const cr=g.sig?compare(t):null,pool=cr?(cr.all||cr.list):[];if(pool.length&&g.sigMode===undefined)g.sigMode=pool.length==1?'all':'sig';
   h+=grp('sig','Significance bars',CHK('sig','Show bars')+(pool.length?SEL('sigMode','Show',[['sig','Significant only'],['all','All comparisons']])+SEL('sigLab','Label',[['stars','Stars'],['p','P value'],['both','Both']])+'<div class="sg">'+pool.map(c=>`<label><input type="checkbox" data-sig="${c.a}-${c.b}" ${(g.off||[]).includes(c.a+'-'+c.b)?'':'checked'}> ${esc(t.heads[c.a]+' vs. '+t.heads[c.b])} (${pf(c.p)})</label>`).join('')+'</div>':''))}
- return`<div class="gl"><div class="gs">${h}</div><div id="paper">${graph(t)||'<p style="padding:20px">Enter data in the Data tab to draw a graph.</p>'}</div></div>`}
+ const tools=`<div class="gtools"><button class="pri" data-act="copy" title="Copy to clipboard (Ctrl/Cmd+C)">Copy graph</button><button data-act="export">Export file</button><span class="info" id="cpinfo">${esc(outDesc(t,true))}</span></div>`;
+ return`<div class="gl"><div class="gs">${h}</div><div class="gr">${tools}<div id="paper">${graph(t)||'<p style="padding:20px">Enter data in the Data tab to draw a graph.</p>'}</div></div></div>`}
 graphView=t=>t.type=='survival'?WRAP(t):t.type=='contingency'?asGrouped(t,newGV):newGV(t);
 $('view').addEventListener('toggle',e=>{const id=e.target.dataset&&e.target.dataset.gp;if(id){S.gopen=S.gopen||{};S.gopen[id]=e.target.open}},true);
 $('view').addEventListener('change',e=>{const i=e.target.dataset&&e.target.dataset.cc;if(i!=null){const g=T().g;g.cc=g.cc||{};g.cc[i]=e.target.value;render()}});
@@ -366,14 +374,29 @@ const crcT=(()=>{const t=[];for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c
 async function tagPNG(blob,dpi){const b=new Uint8Array(await blob.arrayBuffer()),ppm=Math.round(dpi/.0254),c=new Uint8Array(21),v=new DataView(c.buffer);
  c.set([0,0,0,9,112,72,89,115]);v.setUint32(8,ppm);v.setUint32(12,ppm);c[16]=1;v.setUint32(17,crc(c.subarray(4,17)));const out=new Uint8Array(b.length+21);out.set(b.subarray(0,33));out.set(c,33);out.set(b.subarray(33),54);return new Blob([out],{type:'image/png'})}
 async function tagJPG(blob,dpi){const b=new Uint8Array(await blob.arrayBuffer());if(b[2]==255&&b[3]==224&&b[6]==74){b[13]=1;b[14]=b[16]=dpi>>8;b[15]=b[17]=dpi&255}return new Blob([b],{type:'image/jpeg'})}
-async function exportGraph(){const t=T(),g=t.g,svg=graph(t),m=$('msg');if(!svg){m.textContent='Enter data first.';return}const fm=g.fmt||'png';
- if(fm=='svg'){out('graph.svg',new Blob([svg],{type:'image/svg+xml'}));return}
- const dpi=dpiOf(g),im=new Image();im.onload=()=>{let sc=dpi/96,w=Math.round(im.naturalWidth*sc),h=Math.round(im.naturalHeight*sc);const cap=16384;if(w>cap||h>cap){const r=Math.min(cap/w,cap/h);w=Math.floor(w*r);h=Math.floor(h*r);m.textContent='Reduced to '+w+' × '+h+' px (browser canvas limit).'}
+let flashT;function flash(txt,bad){const m=$('msg');m.textContent=txt;m.style.color=bad?'#d92d20':'var(--acc)';clearTimeout(flashT);flashT=setTimeout(()=>{m.textContent='';m.style.color=''},4500)}
+function renderGraph(t,clip){const g=t.g,svg=graph(t);if(!svg)return Promise.reject(new Error('Enter data first.'));const fm=g.fmt||'png',dpi=dpiOf(g);
+ if(fm=='svg')return Promise.resolve({blob:new Blob([svg],{type:'image/svg+xml'}),svg,ext:'svg',mime:'image/svg+xml',note:'SVG'});
+ const asPng=fm=='png'||clip;
+ return new Promise((res,rej)=>{const im=new Image();im.onerror=()=>rej(new Error('Could not render the graph.'));im.onload=()=>{let sc=dpi/96,w=Math.round(im.naturalWidth*sc),h=Math.round(im.naturalHeight*sc),cut_='';const cap=16384;if(w>cap||h>cap){const r=Math.min(cap/w,cap/h);w=Math.floor(w*r);h=Math.floor(h*r);cut_=' (reduced to the browser canvas limit)'}
   const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');if(!(fm=='png'&&g.bg=='none')){x.fillStyle='#fff';x.fillRect(0,0,w,h)}x.drawImage(im,0,0,w,h);
-  c.toBlob(async b=>{if(!b){m.textContent='Image too large for this browser. Lower the DPI.';return}out('graph_'+dpi+'dpi.'+(fm=='jpeg'?'jpg':'png'),fm=='jpeg'?await tagJPG(b,dpi):await tagPNG(b,dpi))},fm=='jpeg'?'image/jpeg':'image/png',.95)};
- im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)}
+  c.toBlob(async b=>{if(!b)return rej(new Error('Image too large for this browser. Lower the DPI.'));try{const out=asPng?await tagPNG(b,dpi):await tagJPG(b,dpi);res({blob:out,ext:asPng?'png':'jpg',mime:asPng?'image/png':'image/jpeg',w,h,dpi,note:(asPng?'PNG':'JPEG')+' '+w+' × '+h+' px at '+dpi+' DPI'+cut_})}catch(e){rej(e)}},asPng?'image/png':'image/jpeg',.95)};
+  im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)})}
+async function exportGraph(){try{const t=t_(),r=await renderGraph(t,false);out(r.ext=='svg'?'graph.svg':'graph_'+r.dpi+'dpi.'+r.ext,r.blob)}catch(e){flash(e.message||'Export failed.',true)}}
+const t_=()=>T();
+async function copyGraph(){const t=T(),fm=t.g.fmt||'png';
+ if(!navigator.clipboard||!window.ClipboardItem){flash('Your browser does not allow copying images. Use Export file instead.',true);return}
+ try{const p=renderGraph(t,true);let items;
+  if(fm=='svg'){items={'text/plain':p.then(r=>new Blob([r.svg],{type:'text/plain'}))};if(ClipboardItem.supports&&ClipboardItem.supports('image/svg+xml'))items['image/svg+xml']=p.then(r=>r.blob)}
+  else items={'image/png':p.then(r=>r.blob)};
+  await navigator.clipboard.write([new ClipboardItem(items)]);const r=await p;flash('Copied: '+r.note+(t.g.bg=='none'&&fm=='png'?', transparent':'')+'.')}
+ catch(e){flash((e&&e.name=='NotAllowedError'?'The browser blocked clipboard access. Click the page and try again, or use Export file.':(e&&e.message)||'Copy failed.'),true)}}
 $('png').textContent='Export graph';$('png').onclick=exportGraph;
-$('view').addEventListener('click',e=>{if(e.target.id=='expnow')exportGraph()})})();
+$('png').insertAdjacentHTML&&$('png').insertAdjacentHTML('beforebegin','<button id="cpg" title="Copy the current graph to the clipboard with the chosen format, DPI and background">Copy graph</button>');
+if($('cpg'))$('cpg').onclick=copyGraph;
+$('view').addEventListener('click',e=>{const a=e.target.dataset&&e.target.dataset.act;if(a=='copy')copyGraph();else if(a=='export')exportGraph()});
+document.addEventListener?.('keydown',e=>{if((e.ctrlKey||e.metaKey)&&!e.shiftKey&&!e.altKey&&(e.key=='c'||e.key=='C')&&S.view=='graph'){const el=document.activeElement,tag=el&&el.tagName,sel=window.getSelection&&String(window.getSelection());if(['INPUT','TEXTAREA','SELECT'].includes(tag)||sel)return;e.preventDefault();copyGraph()}});
+})();
 (()=>{
 const D_={
 desc:['Descriptive statistics','Summarises each column: n, minimum, quartiles, median, maximum, mean, SD, SEM and the 95% CI of the mean.','Always a good first step. Use it to see spread, spot odd values and decide whether the data look symmetric.','SD describes the scatter of your data; SEM and the CI describe how precisely the mean is known. Quartiles and the median need no distribution assumption. The CI of the mean assumes roughly Gaussian data.','One column per group (or per data set).','Run a normality test and an outlier test next if you plan a parametric test.'],
