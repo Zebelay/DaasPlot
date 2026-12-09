@@ -48,8 +48,9 @@ nav div{display:flex;align-items:center;padding:6px 8px;border-radius:7px;margin
 .res{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;max-width:100%}.res h3{font-size:14px;font-weight:600}.res table{box-shadow:0 0 0 1px var(--line);border-radius:6px;border-collapse:collapse}.res td,.res th{border:0;border-bottom:1px solid var(--line);padding:6px 14px}.res tr:nth-child(even) td{background:var(--bg)}
 #paper{border:0;border-radius:10px;box-shadow:0 6px 24px #0000001f}
 .credit{font-size:12px;font-style:italic;color:var(--dim);white-space:nowrap;padding-left:12px}
+nav .sub{margin-left:16px;font-size:12.5px}nav .sb{font-style:normal;color:var(--dim);margin-right:6px;font-size:12px}nav input.rn{width:100%;min-width:0;padding:2px 6px;border:1px solid var(--acc);border-radius:5px;background:var(--sheet);color:var(--ink)}nav div{user-select:none}
 .gl{display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap}.gs{width:360px;max-width:100%;flex:none;display:flex;flex-direction:column;gap:8px}.gr{flex:1 1 380px;min-width:0}.gr>#paper{max-width:100%}
-.gtools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin-bottom:10px}.gtools .info{color:var(--dim);font-size:12.5px;flex:1 1 200px}.gtools button.pri{background:var(--acc);color:#fff;border-color:var(--acc)}.gtools button.pri:hover{filter:brightness(1.1);background:var(--acc)}
+.gtools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin-bottom:10px}.gtools .info{color:var(--dim);font-size:12.5px;flex:1 1 200px}.gtools button.pri{background:var(--acc);color:#fff;border-color:var(--acc)}.gtools button.pri:hover{filter:brightness(1.1);background:var(--acc)}.gbc{color:var(--dim);font-size:12.5px;margin:0 0 8px}.gbc b{color:var(--ink)}
 .gp{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:0 14px}.gp summary{cursor:pointer;padding:10px 0;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--dim)}.gp[open] summary{border-bottom:1px solid var(--line);margin-bottom:8px}.gp[open]{padding-bottom:10px}
 .gp .row{display:grid;grid-template-columns:104px minmax(0,1fr);gap:8px;align-items:center;margin:7px 0;color:var(--dim)}.gp .row.b3{grid-template-columns:104px auto minmax(0,1fr)}
 .gp .row select,.gp .row input:not([type=checkbox]),.gp .row button{width:100%;min-width:0;height:30px;padding:0 8px;box-sizing:border-box;color:var(--ink)}.gp .row.one{grid-template-columns:minmax(0,1fr)}.gp .row.two{grid-template-columns:1fr 1fr}.gp .row input[type=color]{padding:2px;cursor:pointer}
@@ -73,7 +74,7 @@ make('xy','Dose response',['Dose','Response'],[[1,4.1],[2,6.2],[3,7.8],[4,10.3],
 try{const d=JSON.parse(localStorage.getItem('pb'));if(d&&d.tables.length)S=d}catch(e){}
 if(!S.v){const a=make('grouped','Genotype by treatment',['',"Vehicle",'','', 'Treated','',''],[['Wild type','10','12','11','18','20','19'],['Knockout','9','8','10','11','12','10']]);a.rep=3;a.g.x='Genotype';
 const b=make('xy','Dose response triplicates',['Concentration','Compound','',''],[[.01,4,6,5],[.1,9,11,8],[1,48,53,50],[10,90,94,88],[100,99,101,97]].map(r=>r.map(String)));b.rep=3;b.g.kind='curve';b.g.logx=true;b.s.test='nl';S.tables.push(a,b);S.v=2}
-const save=()=>{try{localStorage.setItem('pb',JSON.stringify(S))}catch(e){}},T=()=>S.tables[S.cur];
+const save=()=>{try{localStorage.setItem('pb',JSON.stringify(S))}catch(e){}},T=()=>{const t=S.tables[S.cur];if(S.view=='graph'&&t&&t.gi>=0&&t.subs&&t.subs[t.gi]){const sg=t.subs[t.gi].g;return new Proxy(t,{get:(o,k)=>k=='g'?sg:o[k]})}return t};
 const num=v=>String(v).trim()===''?NaN:Number(v),col=(t,i)=>t.rows.map(r=>num(r[i])).filter(isFinite);
 const pairs=(t,i,j)=>t.rows.map(r=>[num(r[i]),num(r[j])]).filter(p=>p.every(isFinite));
 // statistics
@@ -186,7 +187,7 @@ bright:['#e41a1c','#377eb8','#4daf4a','#984ea3','#ff7f00','#a65628','#f781bf','#
 viridis:['#440154','#414487','#2a788e','#22a884','#7ad151','#fde725'],plasma:['#0d0887','#6a00a8','#b12a90','#e16462','#fca636','#f0f921'],ocean:['#08306b','#2171b5','#6baed6','#9ecae1','#c6dbef','#4292c6'],warm:['#7f0000','#d7301f','#fc8d59','#fdbb84','#fdd49e','#b30000'],earth:['#6b4423','#a67c52','#4a6741','#8f9779','#c2a878','#7d5a50']};
 const PALNAMES=[['color','Default'],['pastel','Pastel'],['safe','Colorblind safe (Okabe-Ito)'],['bright','Bright'],['dark','Dark / muted'],['journal','Journal (NPG)'],['nejm','Journal (NEJM)'],['viridis','Viridis'],['plasma','Plasma'],['ocean','Ocean blues'],['warm','Warm reds'],['earth','Earth tones'],['grey','Greyscale'],['black','Black']];
 const hex6=c=>/^#[0-9a-f]{6}$/i.test(c)?c:'#'+c.slice(1).split('').map(x=>x+x).join('');
-const seriesColor=(g,i)=>{const o=g.cc&&g.cc[i];if(o)return o;const p=PALS[g.pal]||PALS.color;return p[i%p.length]};
+const seriesColor=(g,i)=>{const j=g.idx?g.idx[i]:i,o=g.cc&&g.cc[j];if(o)return o;const p=PALS[g.pal]||PALS.color;return p[j%p.length]};
 const HMAPS={viridis:PALS.viridis,plasma:PALS.plasma,heat:['#fff5f0','#fcbba1','#fb6a4a','#cb181d','#67000d'],grey:['#ffffff','#bdbdbd','#636363','#000000']};
 const hmapColor=(k,u)=>{const st=HMAPS[k],x=Math.max(0,Math.min(1,u))*(st.length-1),i=Math.min(st.length-2,Math.floor(x)),f_=x-i,a=st[i],b=st[i+1],h=(c,j)=>parseInt(c.slice(1+j*2,3+j*2),16);return'rgb('+[0,1,2].map(j=>Math.round(h(a,j)+(h(b,j)-h(a,j))*f_)).join(',')+')'};
 const flag=(g,k,a)=>g[a]===false||(g[a]===undefined&&g[k]!==''&&g[k]!==undefined),manual=(g,k,a)=>flag(g,k,a)&&g[k]!==''&&g[k]!==undefined&&isFinite(+g[k]);
@@ -242,11 +243,15 @@ function graph(t){const g=t.g,xy=t.type=='xy',gr=t.type=='grouped',D=wide(t)?set
  return`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" font-family="Arial,sans-serif"><rect width="${W}" height="${H}" fill="#fff"/>${o}</svg>`}
 function graphView(t){const xy=t.type=='xy',chk=(k,l)=>`<label><input type="checkbox" data-o="g" data-k="${k}" ${t.g[k]?'checked':''}> ${l}</label>`;
  return'<div class="bar">'+sel('g','kind','Graph type',{xy:[['pts','Points only'],['line','Points and line'],['area','Area'],['fit','Linear fit'],['curve','Nonlinear fit']],grouped:[['gbar','Interleaved bars'],['stack','Stacked bars'],['gpts','Interleaved scatter'],['gline','Lines of means']],column:[['barpts','Bar with points'],['bar','Bar'],['pts','Scatter with mean'],['box','Box and whiskers'],['violin','Violin'],['ba','Before-after']]}[t.type])+(t.g.kind=='curve'?sel('s','model','Model',Object.entries(MODELS).map(([k,v])=>[k,v[0]])):'')+sel('g','err','Error bars',[['sem','SEM'],['sd','SD'],['ci','95% CI'],['none','None'],...(wide(t)?[['all','Show replicates']]:[])])+sel('g','pal','Colors',[['color','Color'],['pastel','Pastel'],['safe','Colorblind safe'],['grey','Greyscale'],['black','Black']])+sel('g','sym','Symbol',[['circle','Circle'],['square','Square'],['tri','Triangle'],['mix','Vary by set']])+inp('size','Size','number')+chk('grid','Gridlines')+(xy?chk('logx','Log X'):'')+(t.type=='column'?chk('sig','Significance bars'):'')+inp('title','Graph title')+inp('x','X title')+inp('y','Y title')+inp('min','Y min','number')+inp('max','Y max','number')+`</div><div id="paper">${graph(t)||'<p style="padding:20px">Enter data in the Data tab to draw a graph.</p>'}</div>`}
+function navHTML(){const sec=[['data','Data tables'],['stats','Results'],['graph','Graphs']];
+ $('nav').innerHTML=sec.map(([v,l])=>`<h4>${l}</h4>`+S.tables.map((x,i)=>{const on=i==S.cur&&v==S.view&&(v!='graph'||!(x.gi>=0));
+  let h=`<div tabindex="0" data-i="${i}" data-v="${v}" title="Double-click to rename" class="${on?'on':''}"><i class="ty ty-${x.type}"></i>${esc(x.name)}</div>`;
+  if(v=='graph')(x.subs||[]).forEach((sg,k)=>{h+=`<div tabindex="0" class="sub ${i==S.cur&&v==S.view&&x.gi==k?'on':''}" data-i="${i}" data-v="graph" data-gi="${k}" title="Double-click to rename"><i class="sb">↳</i>${esc(sg.name)}</div>`});return h}).join('')).join('')}
 function render(){const t=T();
- $('nav').innerHTML=[['data','Data tables',''],['graph','Graphs',''],['stats','Results','']].sort((a,b)=>['data','stats','graph'].indexOf(a[0])-['data','stats','graph'].indexOf(b[0])).map(([v,l])=>`<h4>${l}</h4>`+S.tables.map((x,i)=>`<div tabindex="0" data-i="${i}" data-v="${v}" class="${i==S.cur&&v==S.view?'on':''}"><i class="ty ty-${x.type}"></i>${esc(x.name)}</div>`).join('')).join('');
+ navHTML();
  $('tabs').innerHTML=[['data','Data table'],['graph','Graph'],['stats','Statistics']].map(([v,l])=>`<button data-v="${v}" class="${v==S.view?'on':''}">${l}</button>`).join('');
  $('view').innerHTML=({data:dataView,graph:graphView,stats:statsView})[S.view](t);save()}
-const go=e=>{const d=e.target.dataset;if(!d.v)return;if(d.i!=null)S.cur=+d.i;S.view=d.v;render()};
+const go=e=>{const d=e.target.dataset;if(!d.v)return;const ni=d.i!=null?+d.i:S.cur,tt=S.tables[ni];let gi=tt.gi>=0?tt.gi:-1;if(d.i!=null&&d.v=='graph')gi=d.gi!=null?+d.gi:-1;if(ni==S.cur&&d.v==S.view&&gi==(tt.gi>=0?tt.gi:-1)&&d.i!=null)return;S.cur=ni;tt.gi=gi;S.view=d.v;render()};
 $('nav').onclick=$('tabs').onclick=go;$('nav').onkeydown=e=>{if(e.key=='Enter')go(e)};
 const V=$('view');
 V.oninput=e=>{const d=e.target.dataset,t=T();if(d.c!=null)t.rows[d.r][d.c]=e.target.value;else if(d.h!=null)t.heads[d.h]=e.target.value;save()};
@@ -331,6 +336,14 @@ $('sav').onclick=()=>out('project.json',new Blob([JSON.stringify(S)],{type:'appl
 $('opn').onchange=async e=>{const old=S;try{const d=JSON.parse(await e.target.files[0].text());if(!d.tables.length)throw 0;S=d;S.cur=0;S.view='data';render()}catch(x){S=old;render();$('msg').textContent='That file is not a DaasPlot project.'}e.target.value=''};
 (()=>{const WRAP=graphView;
 const DPIS=[[72,'72 (screen)'],[150,'150 (draft)'],[300,'300 (publication)'],[600,'600 (print / line art)'],[1200,'1200 (line art)'],['custom','Custom...']];
+function hideFilter(t){const hide=t.g&&t.g.hide;if(!hide||!hide.length)return t;
+ const W=wide(t),D=W?sets(t):null;let keep=[],idx=[];
+ if(!W){t.heads.forEach((_,i)=>{if(!hide.includes(i)){keep.push(i);idx.push(i)}})}
+ else{keep=[0];D.forEach((d,i)=>{if(!hide.includes(i)){keep.push(...d.cols);idx.push(i)}})}
+ const map={};if(!W)keep.forEach((c,j)=>map[c]=j);
+ const s2={...t.s};if(!W){s2.a=map[+t.s.a]??-1;s2.b=map[+t.s.b]??-1}
+ return{...t,heads:keep.map(i=>t.heads[i]),rows:t.rows.map(r=>keep.map(i=>r[i])),g:{...t.g,idx},s:s2}}
+const _gh=graph;graph=t=>_gh(hideFilter(t));
 const dims=t=>{const m=/<svg[^>]*?width="([\d.]+)" height="([\d.]+)"/.exec(graph(t)||'');return m?[+m[1],+m[2]]:null};
 const dpiOf=g=>g.dpi=='custom'?Math.max(10,Math.min(2400,+g.dpiC||300)):(+g.dpi||300);
 const _gb=graph;graph=t=>{const s=_gb(t),bg=t.g.bg;if(!s||!bg||bg=='#ffffff')return s;return s.replace(/(<rect width="\d+" height="\d+" fill=")#fff/,'$1'+(bg=='none'?'none':bg))};
@@ -342,6 +355,7 @@ function outDesc(t,clip){const g=t.g,fm=g.fmt||'png',d=dims(t),dp=dpiOf(g),bg=BG
  if(fm=='jpeg'&&clip)return'PNG (the clipboard cannot hold JPEG), '+px+dp+' DPI, white background';
  return fm.toUpperCase()+', '+px+dp+' DPI, '+(fm=='jpeg'?'white background':bg)}
 function newGV(t){const g=t.g,xy=t.type=='xy',colT=t.type=='column',k=g.kind,noax=['pie','donut','hist'].includes(k),open=id=>S.gopen&&S.gopen[id]===false?'':' open';
+ const real=S.tables[S.cur],sub=real&&real.gi>=0&&real.subs&&real.subs[real.gi];
  const kinds={xy:[['pts','Points only'],['line','Points and line'],['area','Area'],['fit','Linear fit'],['curve','Nonlinear fit']],grouped:[['gbar','Interleaved bars'],['stack','Stacked bars'],['gpts','Interleaved scatter'],['gline','Lines of means'],['heat','Heat map']],column:[['barpts','Bar with points'],['bar','Bar'],['pts','Scatter with mean'],['box','Box and whiskers'],['violin','Violin'],['ba','Before-after'],['pie','Pie chart'],['donut','Donut chart'],['hist','Histogram']]}[t.type];
  const grp=(id,title,body)=>`<details class="gp" data-gp="${id}"${open(id)}><summary>${title}</summary>${body}</details>`,
  R=(l,h,c='')=>`<label class="row ${c}"><span>${l}</span>${h}</label>`,
@@ -351,39 +365,56 @@ function newGV(t){const g=t.g,xy=t.type=='xy',colT=t.type=='column',k=g.kind,noa
  BOUND=(l,key,a)=>{const m=flag(g,key,a);return`<div class="row b3"><span>${l}</span><label class="auto"><input type="checkbox" data-o="g" data-k="${a}"${m?'':' checked'}> Auto</label><input type="number" step="any" data-o="g" data-k="${key}" value="${esc(g[key]??'')}"${m?'':' disabled'} placeholder="auto"></div>`},
  SCALE=[['linear','Linear'],['log','Log10']];
  let h=grp('type','Graph type',SEL('kind','Type',kinds)+(k=='curve'?SEL('model','Model',Object.entries(MODELS).map(([a,v])=>[a,v[0]]),'s')+SEL('weight','Weighting',[['none','None'],['y2','Relative (1/Y²)']],'s'):'')+SEL('err','Error bars',[['sem','SEM'],['sd','SD'],['ci','95% CI'],['none','None'],...(wide(t)?[['all','Show replicates']]:[])]));
- const pal=PALS[g.pal]||PALS.color,names=seriesNames(t).slice(0,24),hasCC=g.cc&&Object.keys(g.cc).length;
+ const names=seriesNames(t).slice(0,24),hide=g.hide||[],hasCC=g.cc&&Object.keys(g.cc).length,pal=PALS[g.pal]||PALS.color;
+ if(t.type!='survival'&&names.length>1)h+=grp('show','Groups shown',names.map((n,i)=>R(esc(n||('Series '+(i+1))),`<input type="checkbox" data-hide="${i}"${hide.includes(i)?'':' checked'}>`)).join('')+`<div class="note">Hidden groups stay in the data table and in the statistics. Colors of the other groups do not change.</div>`+R('',`<button data-act="showall"${hide.length?'':' disabled'}>Show all groups</button>`,'one'));
  h+=grp('look','Appearance',SEL('pal','Palette',PALNAMES)+`<div class="sw">${pal.slice(0,8).map(c=>`<i style="background:${c}"></i>`).join('')}</div>`+(k=='heat'?SEL('hmap','Heat map colors',[['blue','Blue'],['viridis','Viridis'],['plasma','Plasma'],['heat','Reds'],['grey','Greyscale']]):'')+
   SEL('sym','Symbol',[['circle','Circle'],['square','Square'],['tri','Triangle'],['mix','Vary by set']])+INP('size','Symbol size','number')+INP('fillop','Fill opacity (0-1)','number','0.7')+
   SEL('bg','Background',[['#ffffff','White'],['none','Transparent'],['#f2f2f2','Light grey'],['#fffdf5','Cream']])+CHK('grid','Gridlines')+
-  `<h5>Custom colors${hasCC?'':' (optional)'}</h5>`+names.map((n,i)=>R(esc(n||('Series '+(i+1))),`<input type="color" data-cc="${i}" value="${hex6(seriesColor(g,i))}">`)).join('')+R('',`<button id="ccreset"${hasCC?'':' disabled'}>Reset to palette</button>`,'one'));
+  `<h5>Custom colors${hasCC?'':' (optional)'}</h5>`+names.map((n,i)=>R(esc(n||('Series '+(i+1))),`<input type="color" data-cc="${i}" value="${hex6(seriesColor({...g,idx:null},i))}">`)).join('')+R('',`<button id="ccreset"${hasCC?'':' disabled'}>Reset to palette</button>`,'one'));
  h+=grp('titles','Titles and font',INP('title','Graph title')+INP('x','X axis title')+INP('y','Y axis title')+SEL('font','Font',[['Arial,sans-serif','Arial'],['Helvetica,Arial,sans-serif','Helvetica'],['Georgia,serif','Georgia'],['Times New Roman,serif','Times'],['Courier New,monospace','Courier']])+R('','<button id="tt" title="Copy the table name into the graph title">Use table name as title</button>','one'));
  if(!noax){h+=grp('yax','Y axis',R('Scale',`<select data-o="g" data-k="yscale">${opts(SCALE,g.yscale||'linear')}</select>`)+BOUND('Minimum','min','ymA')+BOUND('Maximum','max','ymxA'));
   if(xy)h+=grp('xax','X axis',R('Scale',`<select data-o="g" data-k="xscale">${opts(SCALE,g.xscale||(g.logx?'log':'linear'))}</select>`)+BOUND('Minimum','xmin','xmnA')+BOUND('Maximum','xmax','xmxA'))}
  h+=grp('size','Graph size',(t.type=='survival'?'':INP('w','Width (px)','number','auto')+INP('h','Height (px)','number','auto'))+(k=='hist'?INP('bin','Bin width','number','auto'):''));
  const fm=g.fmt||'png';
  h+=grp('exp','Copy and export',SEL('fmt','Format',[['png','PNG'],['jpeg','JPEG'],['svg','SVG (vector)']])+(fm=='svg'?'':R('Resolution',`<select data-o="g" data-k="dpi">${opts(DPIS,g.dpi||300)}</select>`)+(g.dpi=='custom'?INP('dpiC','Custom DPI','number','10 - 2400'):''))+`<div class="note">Copy and export both use these settings and the Background in Appearance.</div><div class="row two"><button data-act="copy">Copy graph</button><button data-act="export">Export file</button></div>`);
- if(colT&&!noax){const cr=g.sig?compare(t):null,pool=cr?(cr.all||cr.list):[];if(pool.length&&g.sigMode===undefined)g.sigMode=pool.length==1?'all':'sig';
-  h+=grp('sig','Significance bars',CHK('sig','Show bars')+(pool.length?SEL('sigMode','Show',[['sig','Significant only'],['all','All comparisons']])+SEL('sigLab','Label',[['stars','Stars'],['p','P value'],['both','Both']])+'<div class="sg">'+pool.map(c=>`<label><input type="checkbox" data-sig="${c.a}-${c.b}" ${(g.off||[]).includes(c.a+'-'+c.b)?'':'checked'}> ${esc(t.heads[c.a]+' vs. '+t.heads[c.b])} (${pf(c.p)})</label>`).join('')+'</div>':''))}
- const tools=`<div class="gtools"><button class="pri" data-act="copy" title="Copy to clipboard (Ctrl/Cmd+C)">Copy graph</button><button data-act="export">Export file</button><span class="info" id="cpinfo">${esc(outDesc(t,true))}</span></div>`;
- return`<div class="gl"><div class="gs">${h}</div><div class="gr">${tools}<div id="paper">${graph(t)||'<p style="padding:20px">Enter data in the Data tab to draw a graph.</p>'}</div></div></div>`}
+ if(colT&&!noax){const tv=hideFilter(t),cr=g.sig?compare(tv):null,pool=cr?(cr.all||cr.list):[];if(pool.length&&g.sigMode===undefined)g.sigMode=pool.length==1?'all':'sig';
+  h+=grp('sig','Significance bars',CHK('sig','Show bars')+(pool.length?SEL('sigMode','Show',[['sig','Significant only'],['all','All comparisons']])+SEL('sigLab','Label',[['stars','Stars'],['p','P value'],['both','Both']])+'<div class="sg">'+pool.map(c=>`<label><input type="checkbox" data-sig="${c.a}-${c.b}" ${(g.off||[]).includes(c.a+'-'+c.b)?'':'checked'}> ${esc(tv.heads[c.a]+' vs. '+tv.heads[c.b])} (${pf(c.p)})</label>`).join('')+'</div>':''))}
+ const crumb=sub?`<div class="gbc">Sub-graph <b>${esc(sub.name)}</b> of <b>${esc(real.name)}</b>. It shares the data with the main graph but has its own settings.</div>`:((real.subs||[]).length?`<div class="gbc">Main graph of <b>${esc(real.name)}</b> (${real.subs.length} sub-graph${real.subs.length>1?'s':''} below it in the sidebar).</div>`:'');
+ const tools=`<div class="gtools"><button class="pri" data-act="copy" title="Copy to clipboard (Ctrl/Cmd+C)">Copy graph</button><button data-act="export">Export file</button><button data-act="dup" title="Create a sub-graph with the same settings">Duplicate graph</button>${sub?'<button data-act="delsub">Delete sub-graph</button>':''}<span class="info" id="cpinfo">${esc(outDesc(t,true))}</span></div>`;
+ return`<div class="gl"><div class="gs">${h}</div><div class="gr">${crumb}${tools}<div id="paper">${graph(t)||'<p style="padding:20px">Enter data in the Data tab to draw a graph, or show at least one group.</p>'}</div></div></div>`}
 graphView=t=>t.type=='survival'?WRAP(t):t.type=='contingency'?asGrouped(t,newGV):newGV(t);
 $('view').addEventListener('toggle',e=>{const id=e.target.dataset&&e.target.dataset.gp;if(id){S.gopen=S.gopen||{};S.gopen[id]=e.target.open}},true);
-$('view').addEventListener('change',e=>{const i=e.target.dataset&&e.target.dataset.cc;if(i!=null){const g=T().g;g.cc=g.cc||{};g.cc[i]=e.target.value;render()}});
-$('view').addEventListener('click',e=>{if(e.target.id=='ccreset'){T().g.cc={};render()}});
+$('view').addEventListener('change',e=>{const d=e.target.dataset||{};if(d.cc!=null){const g=T().g;g.cc=g.cc||{};g.cc[d.cc]=e.target.value;render()}
+ else if(d.hide!=null){const g=T().g,i=+d.hide;g.hide=(g.hide||[]).filter(x=>x!=i);if(!e.target.checked)g.hide.push(i);render()}});
+// sub-graphs
+function dupGraph(){const t=S.tables[S.cur],src=T().g;t.subs=t.subs||[];const g=JSON.parse(JSON.stringify(src)),n=t.subs.length+2;g.title=(src.title||t.name)+' ('+n+')';t.subs.push({name:'Graph '+n,g});t.gi=t.subs.length-1;S.view='graph';render();flash('Created sub-graph “Graph '+n+'”. Double-click it in the sidebar to rename.')}
+function delSub(){const t=S.tables[S.cur];if(!(t.gi>=0)||!t.subs[t.gi])return;if(!confirm('Delete sub-graph “'+t.subs[t.gi].name+'”? The data table and main graph are not affected.'))return;t.subs.splice(t.gi,1);t.gi=t.subs.length?Math.min(t.gi,t.subs.length-1):-1;render()}
+$('view').addEventListener('click',e=>{const a=e.target.dataset&&e.target.dataset.act;if(e.target.id=='ccreset'){T().g.cc={};render()}
+ else if(a=='showall'){T().g.hide=[];render()}else if(a=='dup')dupGraph();else if(a=='delsub')delSub();
+ else if(a=='copy')copyGraph();else if(a=='export')exportGraph()});
+$('lay').onclick=()=>{const items=[];S.tables.forEach(t=>{items.push(t);(t.subs||[]).forEach(sg=>items.push(new Proxy(t,{get:(o,k)=>k=='g'?sg.g:o[k]})))});
+ $('view').innerHTML='<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:8px">'+items.map((t,i)=>(graph(t)||'').replace('id="cp"',`id="cp${i}"`).replace('#cp)',`#cp${i})`).replace('<svg ','<svg style="width:100%;height:auto" ')).join('')+'</div>'};
+// rename by double-click
+function renameItem(i,gi,val){const t=S.tables[i];val=String(val).trim();if(!t||!val)return false;if(gi>=0&&t.subs&&t.subs[gi]){const sg=t.subs[gi];if(sg.g.title===sg.name)sg.g.title=val;sg.name=val}else{if(t.g.title===t.name)t.g.title=val;t.name=val}return true}
+$('nav').addEventListener('dblclick',e=>{const el=e.target.closest&&e.target.closest('[data-i]');if(!el)return;const d=el.dataset,i=+d.i,gi=d.gi!=null?+d.gi:-1;
+ const live=document.querySelector('#nav [data-i="'+i+'"][data-v="'+d.v+'"]'+(gi>=0?'[data-gi="'+gi+'"]':':not([data-gi])'))||el,t=S.tables[i],old=gi>=0?t.subs[gi].name:t.name;
+ live.innerHTML='<input class="rn" aria-label="Rename" value="'+esc(old)+'">';const inp=live.firstChild;inp.focus();inp.select();let fin=false;
+ const done=ok=>{if(fin)return;fin=true;if(ok)renameItem(i,gi,inp.value);render()};
+ inp.onkeydown=ev=>{if(ev.key=='Enter')done(true);else if(ev.key=='Escape')done(false);ev.stopPropagation()};inp.onblur=()=>done(true);inp.onclick=ev=>ev.stopPropagation();inp.ondblclick=ev=>ev.stopPropagation()});
+window.__daas={renameItem,hideFilter};
 const crcT=(()=>{const t=[];for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})(),crc=b=>{let c=~0;for(const x of b)c=crcT[(c^x)&255]^(c>>>8);return~c>>>0};
 async function tagPNG(blob,dpi){const b=new Uint8Array(await blob.arrayBuffer()),ppm=Math.round(dpi/.0254),c=new Uint8Array(21),v=new DataView(c.buffer);
  c.set([0,0,0,9,112,72,89,115]);v.setUint32(8,ppm);v.setUint32(12,ppm);c[16]=1;v.setUint32(17,crc(c.subarray(4,17)));const out=new Uint8Array(b.length+21);out.set(b.subarray(0,33));out.set(c,33);out.set(b.subarray(33),54);return new Blob([out],{type:'image/png'})}
 async function tagJPG(blob,dpi){const b=new Uint8Array(await blob.arrayBuffer());if(b[2]==255&&b[3]==224&&b[6]==74){b[13]=1;b[14]=b[16]=dpi>>8;b[15]=b[17]=dpi&255}return new Blob([b],{type:'image/jpeg'})}
 let flashT;function flash(txt,bad){const m=$('msg');m.textContent=txt;m.style.color=bad?'#d92d20':'var(--acc)';clearTimeout(flashT);flashT=setTimeout(()=>{m.textContent='';m.style.color=''},4500)}
-function renderGraph(t,clip){const g=t.g,svg=graph(t);if(!svg)return Promise.reject(new Error('Enter data first.'));const fm=g.fmt||'png',dpi=dpiOf(g);
+function renderGraph(t,clip){const g=t.g,svg=graph(t);if(!svg)return Promise.reject(new Error('Nothing to draw yet.'));const fm=g.fmt||'png',dpi=dpiOf(g);
  if(fm=='svg')return Promise.resolve({blob:new Blob([svg],{type:'image/svg+xml'}),svg,ext:'svg',mime:'image/svg+xml',note:'SVG'});
  const asPng=fm=='png'||clip;
  return new Promise((res,rej)=>{const im=new Image();im.onerror=()=>rej(new Error('Could not render the graph.'));im.onload=()=>{let sc=dpi/96,w=Math.round(im.naturalWidth*sc),h=Math.round(im.naturalHeight*sc),cut_='';const cap=16384;if(w>cap||h>cap){const r=Math.min(cap/w,cap/h);w=Math.floor(w*r);h=Math.floor(h*r);cut_=' (reduced to the browser canvas limit)'}
   const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');if(!(fm=='png'&&g.bg=='none')){x.fillStyle='#fff';x.fillRect(0,0,w,h)}x.drawImage(im,0,0,w,h);
   c.toBlob(async b=>{if(!b)return rej(new Error('Image too large for this browser. Lower the DPI.'));try{const out=asPng?await tagPNG(b,dpi):await tagJPG(b,dpi);res({blob:out,ext:asPng?'png':'jpg',mime:asPng?'image/png':'image/jpeg',w,h,dpi,note:(asPng?'PNG':'JPEG')+' '+w+' × '+h+' px at '+dpi+' DPI'+cut_})}catch(e){rej(e)}},asPng?'image/png':'image/jpeg',.95)};
   im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)})}
-async function exportGraph(){try{const t=t_(),r=await renderGraph(t,false);out(r.ext=='svg'?'graph.svg':'graph_'+r.dpi+'dpi.'+r.ext,r.blob)}catch(e){flash(e.message||'Export failed.',true)}}
-const t_=()=>T();
+async function exportGraph(){try{const r=await renderGraph(T(),false);out(r.ext=='svg'?'graph.svg':'graph_'+r.dpi+'dpi.'+r.ext,r.blob)}catch(e){flash(e.message||'Export failed.',true)}}
 async function copyGraph(){const t=T(),fm=t.g.fmt||'png';
  if(!navigator.clipboard||!window.ClipboardItem){flash('Your browser does not allow copying images. Use Export file instead.',true);return}
  try{const p=renderGraph(t,true);let items;
@@ -394,7 +425,6 @@ async function copyGraph(){const t=T(),fm=t.g.fmt||'png';
 $('png').textContent='Export graph';$('png').onclick=exportGraph;
 $('png').insertAdjacentHTML&&$('png').insertAdjacentHTML('beforebegin','<button id="cpg" title="Copy the current graph to the clipboard with the chosen format, DPI and background">Copy graph</button>');
 if($('cpg'))$('cpg').onclick=copyGraph;
-$('view').addEventListener('click',e=>{const a=e.target.dataset&&e.target.dataset.act;if(a=='copy')copyGraph();else if(a=='export')exportGraph()});
 document.addEventListener?.('keydown',e=>{if((e.ctrlKey||e.metaKey)&&!e.shiftKey&&!e.altKey&&(e.key=='c'||e.key=='C')&&S.view=='graph'){const el=document.activeElement,tag=el&&el.tagName,sel=window.getSelection&&String(window.getSelection());if(['INPUT','TEXTAREA','SELECT'].includes(tag)||sel)return;e.preventDefault();copyGraph()}});
 })();
 (()=>{
