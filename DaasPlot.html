@@ -49,7 +49,9 @@ nav div{display:flex;align-items:center;padding:6px 8px;border-radius:7px;margin
 #paper{border:0;border-radius:10px;box-shadow:0 6px 24px #0000001f}
 .credit{font-size:12px;font-style:italic;color:var(--dim);white-space:nowrap;padding-left:12px}
 nav .sub{margin-left:16px;font-size:12.5px}nav .sb{font-style:normal;color:var(--dim);margin-right:6px;font-size:12px}nav input.rn{width:100%;min-width:0;padding:2px 6px;border:1px solid var(--acc);border-radius:5px;background:var(--sheet);color:var(--ink)}nav div{user-select:none}
-.gl{display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap}.gs{width:360px;max-width:100%;flex:none;display:flex;flex-direction:column;gap:8px}.gr{flex:1 1 380px;min-width:0}.gr>#paper{max-width:100%}
+.gl{display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap}.gs{width:360px;max-width:100%;flex:none;display:flex;flex-direction:column;gap:8px}.gr{flex:1 1 380px;min-width:0}#pwrap{position:relative;display:inline-block;max-width:100%}#pwrap #paper{max-width:100%}
+.hl{position:absolute;left:0;top:0;width:0;height:0;pointer-events:none}.hd{position:absolute;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:var(--acc);border:2px solid #fff;box-shadow:0 1px 4px #0006;pointer-events:auto;touch-action:none;opacity:.5;transition:opacity .15s}.hd:hover,.hd.on{opacity:1}.hd.x{cursor:ew-resize}.hd.y{cursor:ns-resize}.hd.xy{cursor:nesw-resize;border-radius:3px}
+.hdtip{position:absolute;transform:translate(10px,-28px);background:#111c;color:#fff;font-size:11.5px;padding:3px 7px;border-radius:5px;white-space:nowrap;pointer-events:none}
 .gtools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin-bottom:10px}.gtools .info{color:var(--dim);font-size:12.5px;flex:1 1 200px}.gtools button.pri{background:var(--acc);color:#fff;border-color:var(--acc)}.gtools button.pri:hover{filter:brightness(1.1);background:var(--acc)}.gbc{color:var(--dim);font-size:12.5px;margin:0 0 8px}.gbc b{color:var(--ink)}
 .gp{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:0 14px}.gp summary{cursor:pointer;padding:10px 0;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--dim)}.gp[open] summary{border-bottom:1px solid var(--line);margin-bottom:8px}.gp[open]{padding-bottom:10px}
 .gp .row{display:grid;grid-template-columns:104px minmax(0,1fr);gap:8px;align-items:center;margin:7px 0;color:var(--dim)}.gp .row.b3{grid-template-columns:104px auto minmax(0,1fr)}.gp .row.rng{grid-template-columns:104px minmax(0,1fr) 68px}
@@ -60,6 +62,8 @@ nav .sub{margin-left:16px;font-size:12.5px}nav .sb{font-style:normal;color:var(-
 .hgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px;padding:12px 0 14px}.hcard h4{margin:0 0 8px;font-size:14px}.hcard .q{display:grid;grid-template-columns:minmax(0,1fr);gap:3px;margin:8px 0;color:var(--dim);font-size:12px}.hcard select{width:100%;height:30px;color:var(--ink)}
 .hcard dl{margin:0}.hcard dt{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--dim);margin-top:9px}.hcard dd{margin:2px 0 0;line-height:1.5}.rec{background:var(--sel);border-radius:8px;padding:10px 12px;margin-top:10px}.rec button{margin-top:6px}
 .warn{color:#b54708;margin:3px 0;font-size:12.5px}.okn{color:var(--dim);margin:3px 0;font-size:12.5px}:root[data-theme=dark] .warn{color:#fdb022}
+#seltools .sinfo{color:var(--dim);font-size:12.5px;flex:1 1 260px}#seltools button:disabled{opacity:.4;cursor:default}#seltools button.dng:not(:disabled):hover{color:#d92d20;border-color:#d92d20}
+.grid th.sel,.grid td.sel{background:var(--sel)!important}.grid td.sel input{background:transparent}.grid .rn_{cursor:pointer}.grid th{cursor:default}.grid tr>th:first-child,.grid tr:first-child>th{cursor:pointer}.grid.seling{user-select:none}.grid.seling input{pointer-events:none}
 </style>
 </head><body>
 <header><b>DaasPlot</b><div class="grp" role="group" aria-label="Project"><span>Project</span><label class="file">Open<input type="file" id="opn" accept=".json"></label><button id="sav">Save</button></div><div class="grp" role="group" aria-label="New table"><span>New table</span><button id="nc">Column</button><button id="nx">XY</button><button id="ng">Grouped</button><button id="nct">Contingency</button><button id="nsv">Survival</button></div><div class="grp" role="group" aria-label="Current table"><span>Current table</span><select id="tfk" aria-label="Transform type"><option value="log">Log10 Y</option><option value="ln">Ln Y</option><option value="sqrt">Square root</option><option value="recip">Reciprocal (1/Y)</option><option value="pct">Percent of column total</option><option value="z">Z-score</option><option value="normalized">Normalize 0–100</option></select><button id="tf">Transform</button><button id="del">Delete table</button></div><div class="grp" role="group" aria-label="Edit"><span>Edit</span><button id="und">Undo</button><button id="red">Redo</button><button id="dup">Duplicate table</button></div><div class="grp" role="group" aria-label="Export"><span>Export</span><button id="csv">Data (CSV)</button><button id="png">Graph (PNG)</button></div><div class="grp" role="group" aria-label="View"><span>View</span><button id="lay">All graphs</button><button id="th">Light / dark</button></div><span id="msg" role="status"></span><span class="credit">Vibe coded by Stijn den Daas</span></header>
@@ -241,7 +245,7 @@ function graph(t){const g=t.g,xy=t.type=='xy',gr=t.type=='grouped',D=wide(t)?set
    if(g.kind.startsWith('bar'))m_+=bar(x,w,base,py(m),c);if(g.kind!='bar')a.forEach((v,k)=>m_+=dot(g.kind=='ba'?x:x+((k%5)-2)*w/10,py(v),c,i));if(g.kind=='ba')return;if(g.kind=='pts')m_+=ln(x-w/2,py(m),x+w/2,py(m),'#000',2.5);m_+=eb(x,m,errv(a,g.err),9)});
   br.forEach((c,k)=>{const y=top-10-k*22,a=px(c.a),b=px(c.b);o+=ln(a,y,b,y)+ln(a,y,a,y+6)+ln(b,y,b,y+6)+tx((a+b)/2,y-3,{p:'P = '+pf(c.p),both:stars(c.p)+'  '+pf(c.p)}[g.sigLab]||stars(c.p))})}
  o+=`<svg width="${W}" height="${H}"><clipPath id="cp"><rect x="${L}" y="${top-8}" width="${R-L+8}" height="${B-top+16}"/></clipPath><g clip-path="url(#cp)">${m_}</g></svg>`+ln(L,top,L,B,'#000',2)+ln(L,B,R,B,'#000',2);
- return`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" font-family="Arial,sans-serif"><rect width="${W}" height="${H}" fill="#fff"/>${o}</svg>`}
+ return`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" data-l="${L}" data-r="${R}" data-top="${top}" data-b="${B}" viewBox="0 0 ${W} ${H}" font-family="Arial,sans-serif"><rect width="${W}" height="${H}" fill="#fff"/>${o}</svg>`}
 function graphView(t){const xy=t.type=='xy',chk=(k,l)=>`<label><input type="checkbox" data-o="g" data-k="${k}" ${t.g[k]?'checked':''}> ${l}</label>`;
  return'<div class="bar">'+sel('g','kind','Graph type',{xy:[['pts','Points only'],['line','Points and line'],['area','Area'],['fit','Linear fit'],['curve','Nonlinear fit']],grouped:[['gbar','Interleaved bars'],['stack','Stacked bars'],['gpts','Interleaved scatter'],['gline','Lines of means']],column:[['barpts','Bar with points'],['bar','Bar'],['pts','Scatter with mean'],['box','Box and whiskers'],['violin','Violin'],['ba','Before-after']]}[t.type])+(t.g.kind=='curve'?sel('s','model','Model',Object.entries(MODELS).map(([k,v])=>[k,v[0]])):'')+sel('g','err','Error bars',[['sem','SEM'],['sd','SD'],['ci','95% CI'],['none','None'],...(wide(t)?[['all','Show replicates']]:[])])+sel('g','pal','Colors',[['color','Color'],['pastel','Pastel'],['safe','Colorblind safe'],['grey','Greyscale'],['black','Black']])+sel('g','sym','Symbol',[['circle','Circle'],['square','Square'],['tri','Triangle'],['mix','Vary by set']])+inp('size','Size','number')+chk('grid','Gridlines')+(xy?chk('logx','Log X'):'')+(t.type=='column'?chk('sig','Significance bars'):'')+inp('title','Graph title')+inp('x','X title')+inp('y','Y title')+inp('min','Y min','number')+inp('max','Y max','number')+`</div><div id="paper">${graph(t)||'<p style="padding:20px">Enter data in the Data tab to draw a graph.</p>'}</div>`}
 function navHTML(){const sec=[['data','Data tables'],['stats','Results'],['graph','Graphs']];
@@ -374,18 +378,18 @@ function newGV(t){const g=t.g,xy=t.type=='xy',colT=t.type=='column',k=g.kind,noa
   SEL('sym','Symbol',[['circle','Circle'],['square','Square'],['tri','Triangle'],['mix','Vary by set']])+NUM('size','Symbol size',1,20,.5,'4.5')+COMBO('fillop','Fill opacity',0,1,.05,.7)+
   SEL('bg','Background',[['#ffffff','White'],['none','Transparent'],['#f2f2f2','Light grey'],['#fffdf5','Cream']])+CHK('grid','Gridlines')+
   `<h5>Custom colors${hasCC?'':' (optional)'}</h5>`+names.map((n,i)=>R(esc(n||('Series '+(i+1))),`<input type="color" data-cc="${i}" value="${hex6(seriesColor({...g,idx:null},i))}">`)).join('')+R('',`<button id="ccreset"${hasCC?'':' disabled'}>Reset to palette</button>`,'one'));
- if(!noax&&(colT||(t.type=='grouped'&&k!='heat')))h+=grp('space','Spacing',COMBO('gap','Space between groups (%)',0,95,1,colT?40:25,colT?'auto':'25')+(t.type=='grouped'&&k!='stack'?COMBO('igap','Space between bars (%)',0,100,5,0,'0'):'')+`<div class="note">${colT?'Leave the box empty for the automatic bar width. ':''}A larger value moves the groups apart and makes the bars narrower. To make the whole graph wider, use Width in the Graph size card.</div>`+R('','<button data-act="resetspace">Reset spacing</button>','one'));
+ if(!noax&&(colT||(t.type=='grouped'&&k!='heat')))h+=grp('space','Spacing',COMBO('gap','Space between groups (%)',0,95,1,colT?40:25,colT?'auto':'25')+(t.type=='grouped'&&k!='stack'?COMBO('igap','Space between bars (%)',0,100,5,0,'0'):'')+`<div class="note">${colT?'Leave the box empty for the automatic bar width. ':''}A larger value moves the groups apart and makes the bars narrower.</div>`+R('','<button data-act="resetspace">Reset spacing</button>','one'));
  h+=grp('titles','Titles and font',INP('title','Graph title')+INP('x','X axis title')+INP('y','Y axis title')+SEL('font','Font',[['Arial,sans-serif','Arial'],['Helvetica,Arial,sans-serif','Helvetica'],['Georgia,serif','Georgia'],['Times New Roman,serif','Times'],['Courier New,monospace','Courier']])+R('','<button id="tt" title="Copy the table name into the graph title">Use table name as title</button>','one'));
  if(!noax){h+=grp('yax','Y axis',R('Scale',`<select data-o="g" data-k="yscale">${opts(SCALE,g.yscale||'linear')}</select>`)+BOUND('Minimum','min','ymA')+BOUND('Maximum','max','ymxA'));
   if(xy)h+=grp('xax','X axis',R('Scale',`<select data-o="g" data-k="xscale">${opts(SCALE,g.xscale||(g.logx?'log':'linear'))}</select>`)+BOUND('Minimum','xmin','xmnA')+BOUND('Maximum','xmax','xmxA'))}
- h+=grp('size','Graph size',(t.type=='survival'?'':INP('w','Width (px)','number','auto')+INP('h','Height (px)','number','auto'))+(k=='hist'?INP('bin','Bin width','number','auto'):''));
+ h+=grp('size','Graph size',(t.type=='survival'?'':INP('w','Width (px)','number','auto')+INP('h','Height (px)','number','auto')+`<div class="note">You can also drag the round handles on the axes in the preview: the one at the end of the X axis changes its length, the one at the top of the Y axis changes its height, and the square one changes both.</div>`+R('','<button data-act="resetsize">Reset to automatic size</button>','one'))+(k=='hist'?INP('bin','Bin width','number','auto'):''));
  const fm=g.fmt||'png';
  h+=grp('exp','Copy and export',SEL('fmt','Format',[['png','PNG'],['jpeg','JPEG'],['svg','SVG (vector)']])+(fm=='svg'?'':R('Resolution',`<select data-o="g" data-k="dpi">${opts(DPIS,g.dpi||300)}</select>`)+(g.dpi=='custom'?INP('dpiC','Custom DPI','number','10 - 2400'):''))+`<div class="note">Copy and export both use these settings and the Background in Appearance.</div><div class="row two"><button data-act="copy">Copy graph</button><button data-act="export">Export file</button></div>`);
  if(colT&&!noax){const tv=hideFilter(t),cr=g.sig?compare(tv):null,pool=cr?(cr.all||cr.list):[];if(pool.length&&g.sigMode===undefined)g.sigMode=pool.length==1?'all':'sig';
   h+=grp('sig','Significance bars',CHK('sig','Show bars')+(pool.length?SEL('sigMode','Show',[['sig','Significant only'],['all','All comparisons']])+SEL('sigLab','Label',[['stars','Stars'],['p','P value'],['both','Both']])+'<div class="sg">'+pool.map(c=>`<label><input type="checkbox" data-sig="${c.a}-${c.b}" ${(g.off||[]).includes(c.a+'-'+c.b)?'':'checked'}> ${esc(tv.heads[c.a]+' vs. '+tv.heads[c.b])} (${pf(c.p)})</label>`).join('')+'</div>':''))}
  const crumb=sub?`<div class="gbc">Sub-graph <b>${esc(sub.name)}</b> of <b>${esc(real.name)}</b>. It shares the data with the main graph but has its own settings.</div>`:((real.subs||[]).length?`<div class="gbc">Main graph of <b>${esc(real.name)}</b> (${real.subs.length} sub-graph${real.subs.length>1?'s':''} below it in the sidebar).</div>`:'');
  const tools=`<div class="gtools"><button class="pri" data-act="copy" title="Copy to clipboard (Ctrl/Cmd+C)">Copy graph</button><button data-act="export">Export file</button><button data-act="dup" title="Create a sub-graph with the same settings">Duplicate graph</button>${sub?'<button data-act="delsub">Delete sub-graph</button>':''}<span class="info" id="cpinfo">${esc(outDesc(t,true))}</span></div>`;
- return`<div class="gl"><div class="gs">${h}</div><div class="gr">${crumb}${tools}<div id="paper">${graph(t)||'<p style="padding:20px">Enter data in the Data tab to draw a graph, or show at least one group.</p>'}</div></div></div>`}
+ return`<div class="gl"><div class="gs">${h}</div><div class="gr">${crumb}${tools}<div id="pwrap"><div id="paper">${graph(t)||'<p style="padding:20px">Enter data in the Data tab to draw a graph, or show at least one group.</p>'}</div><div class="hl" id="hl"></div></div></div></div>`}
 graphView=t=>t.type=='survival'?WRAP(t):t.type=='contingency'?asGrouped(t,newGV):newGV(t);
 $('view').addEventListener('toggle',e=>{const id=e.target.dataset&&e.target.dataset.gp;if(id){S.gopen=S.gopen||{};S.gopen[id]=e.target.open}},true);
 $('view').addEventListener('input',e=>{const el=e.target;if(el.type=='range'&&el.dataset&&el.dataset.o=='g'){const t=T();t.g[el.dataset.k]=el.value;const p=$('paper');if(p)p.innerHTML=graph(t)||'';const n=el.parentNode&&el.parentNode.querySelector&&el.parentNode.querySelector('input[type=number]');if(n)n.value=el.value}});
@@ -394,7 +398,7 @@ $('view').addEventListener('change',e=>{const d=e.target.dataset||{};if(d.cc!=nu
 function dupGraph(){const t=S.tables[S.cur],src=T().g;t.subs=t.subs||[];const g=JSON.parse(JSON.stringify(src)),n=t.subs.length+2;g.title=(src.title||t.name)+' ('+n+')';t.subs.push({name:'Graph '+n,g});t.gi=t.subs.length-1;S.view='graph';render();flash('Created sub-graph “Graph '+n+'”. Double-click it in the sidebar to rename.')}
 function delSub(){const t=S.tables[S.cur];if(!(t.gi>=0)||!t.subs[t.gi])return;if(!confirm('Delete sub-graph “'+t.subs[t.gi].name+'”? The data table and main graph are not affected.'))return;t.subs.splice(t.gi,1);t.gi=t.subs.length?Math.min(t.gi,t.subs.length-1):-1;render()}
 $('view').addEventListener('click',e=>{const a=e.target.dataset&&e.target.dataset.act;if(e.target.id=='ccreset'){T().g.cc={};render()}
- else if(a=='showall'){T().g.hide=[];render()}else if(a=='resetspace'){const g=T().g;delete g.gap;delete g.igap;render()}else if(a=='dup')dupGraph();else if(a=='delsub')delSub();
+ else if(a=='showall'){T().g.hide=[];render()}else if(a=='resetspace'){const g=T().g;delete g.gap;delete g.igap;render()}else if(a=='resetsize'){const g=T().g;g.w='';g.h='';render()}else if(a=='dup')dupGraph();else if(a=='delsub')delSub();
  else if(a=='copy')copyGraph();else if(a=='export')exportGraph()});
 $('lay').onclick=()=>{const items=[];S.tables.forEach(t=>{items.push(t);(t.subs||[]).forEach(sg=>items.push(new Proxy(t,{get:(o,k)=>k=='g'?sg.g:o[k]})))});
  $('view').innerHTML='<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:8px">'+items.map((t,i)=>(graph(t)||'').replace('id="cp"',`id="cp${i}"`).replace('#cp)',`#cp${i})`).replace('<svg ','<svg style="width:100%;height:auto" ')).join('')+'</div>'};
@@ -430,6 +434,88 @@ $('png').insertAdjacentHTML&&$('png').insertAdjacentHTML('beforebegin','<button 
 if($('cpg'))$('cpg').onclick=copyGraph;
 document.addEventListener?.('keydown',e=>{if((e.ctrlKey||e.metaKey)&&!e.shiftKey&&!e.altKey&&(e.key=='c'||e.key=='C')&&S.view=='graph'){const el=document.activeElement,tag=el&&el.tagName,sel=window.getSelection&&String(window.getSelection());if(['INPUT','TEXTAREA','SELECT'].includes(tag)||sel)return;e.preventDefault();copyGraph()}});
 })();
+(()=>{window.__post=window.__post||[];
+const geom=()=>{const paper=$('paper'),svg=paper&&paper.querySelector&&paper.querySelector('svg');if(!svg||svg.dataset.l===undefined)return null;const wr=$('pwrap').getBoundingClientRect(),r=svg.getBoundingClientRect(),W=+svg.getAttribute('width');return{svg,W,H:+svg.getAttribute('height'),sc:r.width/W||1,ox:r.left-wr.left,oy:r.top-wr.top,L:+svg.dataset.l,R:+svg.dataset.r,top:+svg.dataset.top,B:+svg.dataset.b}};
+function place(){const g=geom(),hl=$('hl');if(!g||!hl)return;const q=(k,x,y)=>{const el=hl.querySelector('[data-hd="'+k+'"]');if(el){el.style.left=x+'px';el.style.top=y+'px'}};q('x',g.ox+g.R*g.sc,g.oy+g.B*g.sc);q('y',g.ox+g.L*g.sc,g.oy+g.top*g.sc);q('xy',g.ox+g.R*g.sc,g.oy+g.top*g.sc)}
+function init(){if(S.view!='graph')return;const hl=$('hl');if(!hl)return;if(!geom()){hl.innerHTML='';return}
+ hl.innerHTML='<div class="hd x" data-hd="x" title="Drag to change the length of the X axis"></div><div class="hd y" data-hd="y" title="Drag to change the height of the Y axis"></div><div class="hd xy" data-hd="xy" title="Drag to change both"></div><div class="hdtip" id="hdtip" hidden></div>';place()}
+$('view').addEventListener('pointerdown',e=>{const el=e.target,k=el.dataset&&el.dataset.hd;if(!k||!el.classList.contains('hd'))return;e.preventDefault();
+ const t=T(),g=t.g,g0=geom();if(!g0)return;let W=g0.W,H=g0.H,lx=e.clientX,ly=e.clientY;el.classList.add('on');try{el.setPointerCapture(e.pointerId)}catch(_){}
+ const tip=$('hdtip');
+ const mv=ev=>{const gm=geom();if(!gm)return;const sc=gm.sc;if(k!='y')W+=(ev.clientX-lx)/sc;if(k!='x')H-=(ev.clientY-ly)/sc;lx=ev.clientX;ly=ev.clientY;
+  if(k!='y')g.w=String(Math.max(240,Math.round(W)));if(k!='x')g.h=String(Math.max(200,Math.round(H)));
+  $('paper').innerHTML=graph(t)||'';place();const n=geom();if(n&&tip){tip.hidden=false;tip.textContent='X axis '+Math.round(n.R-n.L)+' px · Y axis '+Math.round(n.B-n.top)+' px';tip.style.left=el.style.left;tip.style.top=el.style.top}};
+ const up=()=>{el.removeEventListener('pointermove',mv);el.removeEventListener('pointerup',up);el.removeEventListener('pointercancel',up);el.classList.remove('on');render()};
+ el.addEventListener('pointermove',mv);el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up)});
+window.addEventListener&&window.addEventListener('resize',place);
+window.__post.push(init);})();
+(()=>{window.__post=window.__post||[];
+let SEL=null,lastCell=null,dragA=null;
+const sflash=(txt,bad)=>{const m=$('msg');m.textContent=txt;m.style.color=bad?'#d92d20':'var(--acc)';clearTimeout(sflash.t);sflash.t=setTimeout(()=>{m.textContent='';m.style.color=''},4500)};
+const rng=(a,b)=>{const o=[];for(let i=Math.min(a,b);i<=Math.max(a,b);i++)o.push(i);return o};
+function cellsOf(t,sel){const nc=t.heads.length;
+ if(sel.type=='rows')return{rows:[...sel.rows].sort((a,b)=>a-b),cols:rng(0,nc-1)};
+ if(sel.type=='cols'){const cols=[...sel.cols].sort((a,b)=>a-b);let last=-1;t.rows.forEach((r,i)=>{if(cols.some(c=>String(r[c]??'')!==''))last=i});return{rows:rng(0,Math.max(last,0)),cols}}
+ return{rows:rng(sel.r0,sel.r1),cols:rng(sel.c0,sel.c1)}}
+const toTSV=(t,sel)=>{const{rows,cols}=cellsOf(t,sel);return rows.map(r=>cols.map(c=>t.rows[r]?.[c]??'').join('\t')).join('\n')};
+function clearCells(t,sel){const{rows,cols}=cellsOf(t,sel);rows.forEach(r=>cols.forEach(c=>{if(t.rows[r])t.rows[r][c]=''}));return rows.length*cols.length}
+function remap(t,removed){const fix=g=>{if(!g)return;if(g.hide)g.hide=g.hide.filter(i=>!removed.includes(i)).map(i=>i-removed.filter(x=>x<i).length);if(g.cc){const n={};Object.keys(g.cc).forEach(k=>{k=+k;if(!removed.includes(k))n[k-removed.filter(x=>x<k).length]=g.cc[k]});g.cc=n}};fix(t.g);(t.subs||[]).forEach(sg=>fix(sg.g))}
+function deleteRows(t,rows){const set=new Set(rows);t.rows=t.rows.filter((_,i)=>!set.has(i));while(t.rows.length<15)t.rows.push(t.heads.map(()=>''));return set.size}
+function deleteCols(t,cols){const W=wide(t),n=W?(t.rep||1):1;let rem=[],series=[];
+ if(!W){if(cols.length>=t.heads.length)return{err:'A table needs at least one column.'};rem=cols.slice();series=cols.slice()}
+ else{series=[...new Set(cols.filter(c=>c>0).map(c=>Math.floor((c-1)/n)))].sort((a,b)=>a-b);if(!series.length)return{err:'The first column (X or row titles) cannot be deleted. Use Clear contents instead.'};if(series.length>=sets(t).length)return{err:'A table needs at least one data set.'};rem=series.flatMap(d=>Array.from({length:n},(_,k)=>1+d*n+k))}
+ const set=new Set(rem);t.heads=t.heads.filter((_,i)=>!set.has(i));t.rows=t.rows.map(r=>r.filter((_,i)=>!set.has(i)));remap(t,series.slice().sort((a,b)=>a-b));
+ const left=W?sets(t).length:t.heads.length;t.s.a=0;t.s.b=Math.min(1,left-1);return{n:series.length,series}}
+Object.assign(window.__daas=window.__daas||{},{cellsOf,toTSV,clearCells,deleteRows,deleteCols});
+const gridEl=()=>$('view').querySelector&&$('view').querySelector('table.grid');
+const colStart=th=>{let s=0;for(const sib of th.parentNode.children){if(sib===th)break;s+=sib.colSpan||1}return s-1};
+function describe(t){if(!SEL)return'Click a row number or column heading to select it. Shift-click selects a range, Ctrl/Cmd-click adds more, and dragging across cells selects a block.';
+ if(SEL.type=='rows')return SEL.rows.size+' row'+(SEL.rows.size>1?'s':'')+' selected';if(SEL.type=='cols')return SEL.cols.size+' column'+(SEL.cols.size>1?'s':'')+' selected';
+ return(Math.abs(SEL.r1-SEL.r0)+1)+' × '+(Math.abs(SEL.c1-SEL.c0)+1)+' cells selected'}
+function applySel(){const grid=gridEl();if(!grid)return;grid.querySelectorAll('.sel').forEach(el=>el.classList.remove('sel'));
+ [...grid.rows].forEach((tr,i)=>{let c0=-1;[...tr.children].forEach((cell,j)=>{let a,b,r=i-1;
+  if(i==0){a=c0;b=c0+(cell.colSpan||1)-1;c0=b+1;if(j==0){a=b=-9}}else{a=b=j-1}
+  let on=false;
+  if(SEL){if(SEL.type=='rows')on=i>0&&SEL.rows.has(r);else if(SEL.type=='cols')on=j>0&&rng(a,b).some(c=>SEL.cols.has(c));
+   else if(i>0&&j>0){on=r>=Math.min(SEL.r0,SEL.r1)&&r<=Math.max(SEL.r0,SEL.r1)&&a>=Math.min(SEL.c0,SEL.c1)&&a<=Math.max(SEL.c0,SEL.c1)}}
+  if(on)cell.classList.add('sel')})});
+ const q=s=>$('view').querySelector('[data-sel="'+s+'"]');const has=!!SEL;[['copy',has],['clear',has],['delrows',SEL&&SEL.type=='rows'],['delcols',SEL&&SEL.type=='cols']].forEach(([k,v])=>{const b=q(k);if(b)b.disabled=!v});
+ const info=$('selinfo');if(info)info.textContent=describe(T())}
+window.__post.push(applySel);
+const setSel=s=>{SEL=s;applySel()};
+const blurActive=()=>{const a=document.activeElement;if(a&&a.blur&&a.tagName=='INPUT')a.blur()};
+$('view').addEventListener('mousedown',e=>{if(S.view!='data')return;const tg=e.target,th=tg.closest&&tg.closest('th'),grid=tg.closest&&tg.closest('table.grid'),mod=e.ctrlKey||e.metaKey;
+ if(grid&&th&&tg.tagName!='INPUT'){e.preventDefault();blurActive();const tr=th.parentNode,first=th===tr.children[0];
+  if(first&&tr.rowIndex==0){const t=T();setSel({type:'cells',r0:0,r1:t.rows.length-1,c0:0,c1:t.heads.length-1});return}
+  if(first){const r=tr.rowIndex-1;let rows=SEL&&SEL.type=='rows'?new Set(SEL.rows):new Set(),anchor=SEL&&SEL.type=='rows'?SEL.anchor:r;
+   if(e.shiftKey&&SEL&&SEL.type=='rows')rows=new Set(rng(anchor,r));else if(mod){rows.has(r)?rows.delete(r):rows.add(r);anchor=r}else{rows=new Set([r]);anchor=r}
+   setSel(rows.size?{type:'rows',rows,anchor}:null);return}
+  if(tr.rowIndex==0){const a=colStart(th),b=a+(th.colSpan||1)-1,span=rng(a,b);let cols=SEL&&SEL.type=='cols'?new Set(SEL.cols):new Set(),anchor=SEL&&SEL.type=='cols'?SEL.anchor:a;
+   if(e.shiftKey&&SEL&&SEL.type=='cols')cols=new Set(rng(anchor,b));else if(mod){const all=span.every(c=>cols.has(c));span.forEach(c=>all?cols.delete(c):cols.add(c));anchor=a}else{cols=new Set(span);anchor=a}
+   setSel(cols.size?{type:'cols',cols,anchor}:null);return}}
+ if(tg.matches&&tg.matches('input[data-r]')){const r=+tg.dataset.r,c=+tg.dataset.c;
+  if(e.shiftKey&&lastCell){e.preventDefault();blurActive();setSel({type:'cells',r0:lastCell.r,c0:lastCell.c,r1:r,c1:c});return}
+  dragA={r,c};if(SEL)setSel(null)}});
+$('view').addEventListener('mouseover',e=>{if(!dragA||!(e.buttons&1))return;const td=e.target.closest&&e.target.closest('td'),inp=td&&td.querySelector('input[data-r]');if(!inp)return;const r=+inp.dataset.r,c=+inp.dataset.c;
+ if(r!=dragA.r||c!=dragA.c||SEL){const g=gridEl();if(g)g.classList.add('seling');blurActive();setSel({type:'cells',r0:dragA.r,c0:dragA.c,r1:r,c1:c})}});
+document.addEventListener&&document.addEventListener('mouseup',()=>{dragA=null;const g=gridEl();if(g)g.classList.remove('seling')});
+$('view').addEventListener('focusin',e=>{const t=e.target;if(t.matches&&t.matches('input[data-r]'))lastCell={r:+t.dataset.r,c:+t.dataset.c}});
+document.addEventListener&&document.addEventListener('mousedown',e=>{if(SEL&&e.target.closest&&!e.target.closest('table.grid')&&!e.target.closest('#seltools')){SEL=null;applySel()}});
+const editing=()=>{const a=document.activeElement;return a&&['INPUT','TEXTAREA','SELECT'].includes(a.tagName)};
+function doClear(){const t=T(),n=clearCells(t,SEL);sflash('Cleared '+n+' cell'+(n>1?'s':'')+'. Undo restores them.');render()}
+function doDelRows(){const t=T(),n=deleteRows(t,[...SEL.rows]);SEL=null;sflash('Deleted '+n+' row'+(n>1?'s':'')+'. Undo restores them.');render()}
+function doDelCols(){const t=T(),r=deleteCols(t,[...SEL.cols]);if(r.err){sflash(r.err,true);return}SEL=null;sflash('Deleted '+r.n+(wide(t)?' data set':' column')+(r.n>1?'s':'')+'. Undo restores them.');render()}
+async function doCopy(){const t=T(),txt=toTSV(t,SEL);try{await navigator.clipboard.writeText(txt);sflash('Copied '+describe(t).replace(' selected','')+' as tab-separated text.')}catch(_){sflash('The browser blocked clipboard access. Select the cells and press Ctrl/Cmd+C instead.',true)}}
+$('view').addEventListener('click',e=>{const a=e.target.dataset&&e.target.dataset.sel;if(!a||!SEL)return;if(a=='copy')doCopy();else if(a=='clear')doClear();else if(a=='delrows')doDelRows();else if(a=='delcols')doDelCols()});
+document.addEventListener&&document.addEventListener('copy',e=>{if(!SEL||S.view!='data')return;const a=document.activeElement;if(a&&a.tagName=='INPUT'&&a.selectionStart!==a.selectionEnd)return;e.clipboardData.setData('text/plain',toTSV(T(),SEL));e.preventDefault();sflash('Copied '+describe(T()).replace(' selected','')+'.')});
+document.addEventListener&&document.addEventListener('cut',e=>{if(!SEL||S.view!='data')return;const a=document.activeElement;if(a&&a.tagName=='INPUT'&&a.selectionStart!==a.selectionEnd)return;e.clipboardData.setData('text/plain',toTSV(T(),SEL));e.preventDefault();doClear()});
+document.addEventListener&&document.addEventListener('paste',e=>{if(!SEL||S.view!='data'||editing())return;const txt=e.clipboardData.getData('text');if(!txt)return;e.preventDefault();const t=T();
+ const r0=SEL.type=='rows'?Math.min(...SEL.rows):SEL.type=='cols'?0:Math.min(SEL.r0,SEL.r1),c0=SEL.type=='rows'?0:SEL.type=='cols'?Math.min(...SEL.cols):Math.min(SEL.c0,SEL.c1);
+ txt.replace(/\r/g,'').replace(/\n$/,'').split('\n').forEach((line,i)=>line.split('\t').forEach((v,j)=>{const r=r0+i,c=c0+j;while(t.rows.length<=r)t.rows.push(t.heads.map(()=>''));while(t.heads.length<=c)addSet(t);t.rows[r][c]=v.trim()}));SEL=null;render()});
+document.addEventListener&&document.addEventListener('keydown',e=>{if(!SEL||S.view!='data')return;if(e.key=='Escape'){setSel(null);return}if((e.key=='Delete'||e.key=='Backspace')&&!editing()){e.preventDefault();doClear()}});
+const _dvS=dataView;dataView=t=>_dvS(t).replace('<table class="grid">','<div class="bar" id="seltools"><b>Selection</b><button data-sel="copy" disabled>Copy</button><button data-sel="clear" disabled>Clear contents</button><button class="dng" data-sel="delrows" disabled>Delete rows</button><button class="dng" data-sel="delcols" disabled>Delete columns</button><span class="sinfo" id="selinfo"></span></div><table class="grid">');
+})();
+(()=>{const _r=render;render=function(){const r=_r.apply(this,arguments);setTimeout(()=>{(window.__post||[]).forEach(f=>{try{f()}catch(e){}})},0);return r}})();
 (()=>{
 const D_={
 desc:['Descriptive statistics','Summarises each column: n, minimum, quartiles, median, maximum, mean, SD, SEM and the 95% CI of the mean.','Always a good first step. Use it to see spread, spot odd values and decide whether the data look symmetric.','SD describes the scatter of your data; SEM and the CI describe how precisely the mean is known. Quartiles and the median need no distribution assumption. The CI of the mean assumes roughly Gaussian data.','One column per group (or per data set).','Run a normality test and an outlier test next if you plan a parametric test.'],
